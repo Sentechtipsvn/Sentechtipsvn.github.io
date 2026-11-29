@@ -1,6 +1,6 @@
 {
-  "package": "QuickControl-0.1.0-beta1-iphoneos-arm64.deb",
-  "sha256": "febd53aad16a4ef302d2248eb53e9046c882088c2d65cdff3c6b0a9ac45bfbec",
+  "package": "QuickControl-0.2.0-beta7-iphoneos-arm64.deb",
+  "sha256": "9becb198cf428b81f3c9a6beb6409a5c2b2aaff45b814c69f9423a8a4959a13f",
   "payload_files": 11,
   "binaries": {
     "controller": {
@@ -24,6 +24,7 @@
       "verified_code_directories": 1,
       "dependencies": [
         "/System/Library/PrivateFrameworks/ControlCenterUIKit.framework/ControlCenterUIKit",
+        "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
         "/System/Library/Frameworks/UIKit.framework/UIKit",
         "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
         "/System/Library/Frameworks/Foundation.framework/Foundation",
@@ -38,10 +39,12 @@
       "minimum_ios": "15.0",
       "verified_code_directories": 1,
       "dependencies": [
+        "/System/Library/Frameworks/ImageIO.framework/ImageIO",
+        "/System/Library/Frameworks/PhotosUI.framework/PhotosUI",
+        "/System/Library/Frameworks/UniformTypeIdentifiers.framework/UniformTypeIdentifiers",
         "/System/Library/Frameworks/UIKit.framework/UIKit",
         "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
         "/System/Library/Frameworks/Foundation.framework/Foundation",
-        "/System/Library/Frameworks/CoreImage.framework/CoreImage",
         "/usr/lib/libobjc.A.dylib",
         "/usr/lib/libSystem.B.dylib",
         "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"

@@ -1,17 +1,17 @@
-# SenSwipe 0.1.0 beta 1
+# SwipeX 0.1.0 beta 2
 
 Cử chỉ Home kiểu iPhone X cho **iPhone 7 Plus / iOS 15.8.8 / Dopamine rootless**.
 
-**Bản thử nghiệm, chưa chạy trên iPhone thật.** Biên dịch và kiểm tra gói không xác nhận được độ mượt, bố cục hoặc tương thích runtime.
+**SwipeX là tên mới của SenSwipe.** Sileo cập nhật trên cùng mã gói, các lựa chọn cử chỉ đã lưu vẫn được sử dụng. Bản đổi tên chưa được nghiệm thu trên iPhone thật. Biên dịch và kiểm tra gói không xác nhận được độ mượt, bố cục hoặc tương thích runtime.
 
 ## Bản này làm gì?
 
 - Bật cơ chế home gesture của SpringBoard.
 - Chuyển Control Center sang góc trên phải theo tùy chọn.
-- Ẩn Home bar mặc định, có công tắc hiển thị trong Cài đặt → SenSwipe.
+- Ẩn Home bar mặc định, có công tắc hiển thị trong Cài đặt → SwipeX.
 - Chỉ nạp lõi tweak vào SpringBoard; không nạp vào ứng dụng hay tiến trình bàn phím.
 - Chỉ kích hoạt trên iPhone9,2/iPhone9,4 và iOS 15.8.8.
-- Kiểm tra tên lớp, selector, số đối số và kiểu trả về trước khi cài hook. Thiếu API cần thiết thì bỏ qua kích hoạt và ghi log `[SenSwipe]`.
+- Kiểm tra tên lớp, selector, số đối số và kiểu trả về trước khi cài hook. Thiếu API cần thiết thì bỏ qua kích hoạt và ghi log `[SwipeX]`.
 
 ## Trước khi cài
 
@@ -21,10 +21,10 @@ Cử chỉ Home kiểu iPhone X cho **iPhone 7 Plus / iOS 15.8.8 / Dopamine root
 
 ## Cài đặt
 
-1. Lưu `SenSwipe-0.1.0-beta1-iphoneos-arm64.deb` vào Tệp.
+1. Lưu `SwipeX-0.1.0-beta2-iphoneos-arm64.deb` vào Tệp.
 2. Mở gói bằng Sileo và cài. Nếu Sileo không nhận qua menu Chia sẻ, mở gói bằng Filza và chọn Install. Sileo sẽ giải quyết phụ thuộc `mobilesubstrate`/`preferenceloader` nếu còn thiếu; không bỏ qua lỗi phụ thuộc.
 3. Respring sau khi cài. Nếu trình cài không hiện nút respring, dùng chức năng khởi động lại SpringBoard có sẵn trong môi trường jailbreak của máy.
-4. Vào **Cài đặt → SenSwipe**. Các thay đổi cần respring.
+4. Vào **Cài đặt → SwipeX**. Các thay đổi cần respring.
 
 Mặc định: bật cử chỉ; Control Center ở góc trên phải; ẩn thanh Home.
 
@@ -53,11 +53,11 @@ Vuốt ngang chuyển app nhanh và vuốt mở khóa chưa được xác nhận
 
 ## Khi có lỗi
 
-- Nếu không có tác dụng: kiểm tra đã khôi phục MobileGestalt, đã respring và đã bật nạp tweak trong Dopamine. Gửi log có tiền tố `[SenSwipe]` nếu có.
-- Nếu cử chỉ hoạt động nhưng giao diện Control Center bị lệch: chụp ảnh/video, tắt riêng công tắc Control Center trong SenSwipe rồi respring để khoanh vùng. Khi tắt, Control Center có thể dùng lại cạnh dưới và tranh chấp với vuốt Home.
+- Nếu không có tác dụng: kiểm tra đã khôi phục MobileGestalt, đã respring và đã bật nạp tweak trong Dopamine. Gửi log có tiền tố `[SwipeX]` nếu có.
+- Nếu cử chỉ hoạt động nhưng giao diện Control Center bị lệch: chụp ảnh/video, tắt riêng công tắc Control Center trong SwipeX rồi respring để khoanh vùng. Khi tắt, Control Center có thể dùng lại cạnh dưới và tranh chấp với vuốt Home.
 - Nếu bàn phím còn hở đáy: so sánh với ảnh trước cài. Không tự sửa thêm MobileGestalt hoặc ép safe area bằng tweak khác trong lúc chẩn đoán.
-- Nếu SpringBoard crash: tắt nạp tweak khi jailbreak lại bằng Dopamine, gỡ SenSwipe bằng Sileo/Filza, rồi bật lại nạp tweak. Gửi crash log SpringBoard trong phần Dữ liệu phân tích của iOS nếu có; chỉ ảnh lỗi không đủ xác định nguyên nhân crash.
-- Gỡ gói không tự thay đổi MobileGestalt. Cấu hình SenSwipe có thể còn trong Preferences để giữ lựa chọn khi cài lại.
+- Nếu SpringBoard crash: tắt nạp tweak khi jailbreak lại bằng Dopamine, gỡ SwipeX bằng Sileo/Filza, rồi bật lại nạp tweak. Gửi crash log SpringBoard trong phần Dữ liệu phân tích của iOS nếu có; chỉ ảnh lỗi không đủ xác định nguyên nhân crash.
+- Gỡ gói không tự thay đổi MobileGestalt. Cấu hình SwipeX có thể còn trong Preferences để giữ lựa chọn khi cài lại.
 
 ## Giới hạn có chủ ý
 
@@ -91,6 +91,6 @@ THEOS=/đường/dẫn/theos SDK_PATH=/đường/dẫn/iPhoneOS15.6.sdk bash scr
 - [Little12](https://github.com/ryannair05/Little12): đối chiếu rủi ro khi sửa nhiều thành phần bố cục.
 - [Theos rootless](https://theos.dev/docs/rootless).
 
-Các dự án trên không xác nhận SenSwipe hoạt động trên 15.8.8. Nguồn SenSwipe được viết riêng với kiểm tra runtime và phạm vi tính năng nêu trên.
+Các dự án trên không xác nhận SwipeX hoạt động trên 15.8.8. Nguồn SwipeX được viết riêng với kiểm tra runtime và phạm vi tính năng nêu trên.
 
 © Sentechtipsvn · MIT License

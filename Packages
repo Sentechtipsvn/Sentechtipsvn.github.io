@@ -1,13 +1,46 @@
+Package: com.sentechtipsvn.senlyrics
+Version: 0.3.2
+Architecture: iphoneos-arm64
+Maintainer: Sentechtipsvn
+Depends: firmware (>= 15.0), uikittools
+Filename: ./debs/SenLyrics-0.3.2-iphoneos-arm64.deb
+Size: 43232
+MD5sum: b43bf3d122b2988c08ec69018df4270f
+SHA1: 0b55a842aa7086ce295e87902f4d022909d0b195
+SHA256: dfa7460bb2d132d3176cdcd30a36ceda2374293f110f9a8ab3ed0c4b615cdb1d
+Section: Multimedia
+Description: Đồng bộ lời nhạc theo từng dòng và từng từ, xuất LRC.
+ SenLyrics Studio là công cụ biên tập lời nhạc trên iPhone dành cho
+ người làm karaoke, video lời nhạc và nội dung âm nhạc.
+ .
+ Tính năng chính:
+  - Nhập nhạc, nhập hoặc chỉnh sửa lời bài hát.
+  - Đồng bộ từng dòng hoặc từng từ theo thời gian phát nhạc.
+  - Nghe lại, xem lời chạy theo nhạc và chỉnh mốc thủ công.
+  - Xuất LRC và LRC từng từ; xử lý cục bộ, không cần Internet.
+  - Giao diện tiếng Việt, hỗ trợ chế độ sáng và tối.
+ .
+ Phiên bản này dành cho iOS 15 trở lên đã jailbreak rootless.
+ Các tính năng hiện có miễn phí; phiên bản Pro đang phát triển.
+ .
+ © Sentechtipsvn.
+Author: Sentechtipsvn
+Name: SenLyrics Studio
+Homepage: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io
+Icon: https://sentechtipsvn.github.io/icons/senlyrics.png
+Depiction: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io/blob/master/projects/SenLyrics/README.md
+SileoDepiction: https://sentechtipsvn.github.io/depictions/senlyrics.json
+
 Package: vn.sentechtips.quickcontrol
-Version: 0.1.0~beta1
+Version: 0.2.0~beta7
 Architecture: iphoneos-arm64
 Maintainer: Sentechtipsvn
 Depends: firmware (>= 15.8.8), firmware (<< 15.8.9), mobilesubstrate, uikittools, com.opa334.ccsupport (>= 1.3.10)
-Filename: ./debs/QuickControl-0.1.0-beta1-iphoneos-arm64.deb
-Size: 59736
-MD5sum: a6e887ef219a104b1953b63890de7469
-SHA1: 8c3013eaef141cfbafba66c5344380f531c39f09
-SHA256: febd53aad16a4ef302d2248eb53e9046c882088c2d65cdff3c6b0a9ac45bfbec
+Filename: ./debs/QuickControl-0.2.0-beta7-iphoneos-arm64.deb
+Size: 150444
+MD5sum: 5c37181c26daefc1dea180dfd87c328c
+SHA1: 4670ad81ce734af3e43eb876554c7fedfb07a787
+SHA256: 9becb198cf428b81f3c9a6beb6409a5c2b2aaff45b814c69f9423a8a4959a13f
 Section: Utilities
 Description: Floating utility shelf and configurable launcher for iPhone 7 Plus iOS 15.8.8. Physical device validation required.
 Tag: role::enduser
@@ -19,20 +52,20 @@ Depiction: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io/blob/master/
 SileoDepiction: https://sentechtipsvn.github.io/depictions/quickcontrol.json
 
 Package: vn.sentechtips.senswipe
-Version: 0.1.0~beta1
+Version: 0.1.0~beta2
 Architecture: iphoneos-arm64
 Maintainer: Sentechtipsvn
 Depends: firmware (>= 15.8.8), firmware (<< 15.8.9), mobilesubstrate, preferenceloader
-Filename: ./debs/SenSwipe-0.1.0-beta1-iphoneos-arm64.deb
-Size: 8012
-MD5sum: 56c4b9cc307bbb06b60e805075d79ee1
-SHA1: afcc8004028e4d742b64e58c99254ea7914c2658
-SHA256: f2c269d338c9b0314038d4ac84b4eef8fdd5d19a14d8465df10474b10f703d79
+Filename: ./debs/SwipeX-0.1.0-beta2-iphoneos-arm64.deb
+Size: 8008
+MD5sum: 97f0744a73bbed62c70021b50010a58d
+SHA1: 9d79b841dbd8d55716d0b66c94dd374d84513365
+SHA256: 6f83c1e2f9331515c678bb5ed068b40a298745863af8567a65af96e0afb5b3a3
 Section: Tweaks
-Description: Experimental native home gestures for iPhone 7 Plus on iOS 15.8.8. Keeps original device identity and keyboard layout. Device testing required.
+Description: Cử chỉ Home và đa nhiệm cho iPhone 7 Plus chạy iOS 15.8.8. Tùy chỉnh Control Center và thanh Home trong Cài đặt.
 Tag: role::enduser
 Author: Sentechtipsvn
-Name: SenSwipe
+Name: SwipeX
 Homepage: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io
 Icon: https://sentechtipsvn.github.io/icons/senswipe.png
 Depiction: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io/blob/master/projects/SenSwipe/README.md

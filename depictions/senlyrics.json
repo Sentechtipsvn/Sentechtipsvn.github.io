@@ -1,0 +1,69 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tintColor": "#168A61",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Giới thiệu",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "SenLyrics Studio"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Đồng bộ lời theo từng dòng hoặc từng từ và xuất LRC trên iPhone.\n\n- Nhập MP3 và tệp lời, phát nhạc, bấm beat rồi nghe lại.\n- Xem và chỉnh mốc thời gian, xuất LRC theo dòng hoặc từng từ.\n- Giao diện tiếng Việt hỗ trợ sáng/tối."
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Phiên bản",
+          "text": "0.3.2"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Thiết bị",
+          "text": "iPhone · gói iphoneos-arm64"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Hệ điều hành",
+          "text": "iOS 15.0 trở lên theo khai báo của gói"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Môi trường",
+          "text": "Jailbreak rootless"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Tình trạng kiểm thử"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Đã kiểm tra nhập MP3, trình biên tập, xuất LRC và đóng gói. Bài thử iPhone giả lập của 0.3.2 dừng khi chờ bộ đếm 1/2 sau thao tác bấm beat theo dòng. Bản trước đã xuất LRC theo dòng chạy trong SingNow.\n\nSau khi cài, mở SenLyrics Studio từ Màn hình chính."
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Hướng dẫn và mã nguồn",
+          "action": "https://github.com/Sentechtipsvn/Sentechtipsvn.github.io/blob/master/projects/SenLyrics/README.md",
+          "openExternal": 1
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Thay đổi",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "0.3.2"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- 0.3.2 thêm nốt nhạc vàng cho nút Pro, ảnh đại diện và nền gợn sóng, mô tả gói tiếng Việt.\n- 0.3.1 thêm giao diện xanh sáng/tối, Cài đặt và trang giới thiệu Pro.\n- 0.3.0 bổ sung biên tập theo dòng/từ, nghe thử và xuất LRC."
+        }
+      ]
+    }
+  ]
+}

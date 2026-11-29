@@ -1,6 +1,6 @@
 Package: vn.sentechtips.quickcontrol
 Name: QuickControl
-Version: 0.1.0~beta1
+Version: 0.2.0~beta7
 Architecture: iphoneos-arm64
 Description: Floating utility shelf and configurable launcher for iPhone 7 Plus iOS 15.8.8. Physical device validation required.
 Maintainer: Sentechtipsvn

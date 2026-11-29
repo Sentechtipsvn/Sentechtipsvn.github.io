@@ -1,6 +1,6 @@
 {
-  "package": "SenSwipe-0.1.0-beta1-iphoneos-arm64.deb",
-  "sha256": "f2c269d338c9b0314038d4ac84b4eef8fdd5d19a14d8465df10474b10f703d79",
+  "package": "SwipeX-0.1.0-beta2-iphoneos-arm64.deb",
+  "sha256": "6f83c1e2f9331515c678bb5ed068b40a298745863af8567a65af96e0afb5b3a3",
   "payload_files": 7,
   "binaries": {
     "tweak": {

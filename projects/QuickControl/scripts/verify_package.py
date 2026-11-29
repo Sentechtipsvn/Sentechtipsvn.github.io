@@ -38,7 +38,7 @@ def main():
         module_info=plistlib.loads((root/(module+'Info.plist')).read_bytes())
         check(module_info['NSPrincipalClass']=='QCModule','Wrong CC principal class')
         check(module_info['CFBundleIdentifier']=='vn.sentechtips.quickcontrol.module','Wrong CC identity')
-        check(module_info['CCSModuleSize']['Portrait']=={'Height':1,'Width':1},'Wrong CC size')
+        check(module_info['CCSModuleSize']=={orientation:{'Height':1,'Width':4} for orientation in ('Portrait','Landscape')},'Wrong CC size')
         control=(root/'DEBIAN/control').read_text()
         check('com.opa334.ccsupport (>= 1.3.10)' in control,'Missing CCSupport dependency')
         check('Architecture: iphoneos-arm64' in control,'Wrong package architecture')

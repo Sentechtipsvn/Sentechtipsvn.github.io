@@ -18,7 +18,7 @@
 
 ---
 
-Nguồn phân phối tweak chính thức của **Sentechtipsvn**, tập trung vào cử chỉ điều hướng, điều khiển nhanh và các tiện ích phục vụ nhu cầu sử dụng iPhone hằng ngày.
+Nguồn phân phối tweak chính thức của **Sentechtipsvn**, tập trung vào cử chỉ điều hướng, điều khiển nhanh và các tiện ích biên tập lời nhạc trên iPhone.
 
 Kho lưu trữ bao gồm gói cài đặt, mã nguồn, tài liệu sử dụng và lịch sử phiên bản của các dự án.
 
@@ -47,15 +47,16 @@ Các bản cập nhật tiếp theo được phân phối qua địa chỉ ngu�
 
 | Tweak | Phiên bản | Giới thiệu |
 | --- | --- | --- |
-| [SenSwipe](projects/SenSwipe/README.md) | `0.1.0~beta1` | Cử chỉ Home và đa nhiệm kiểu iPhone X, tùy chọn Control Center và thanh Home. |
+| [SwipeX](projects/SenSwipe/README.md) | `0.1.0~beta2` | Cử chỉ Home và đa nhiệm kiểu iPhone X, tùy chọn Control Center và thanh Home. |
 | [ShareWifi](projects/ShareWifi/README.md) | `0.2.1~beta1` | Công tắc riêng, menu Haptic Touch, chia sẻ mạng một chạm và Control Center. |
-| [QuickControl](projects/QuickControl/README.md) | `0.1.0~beta1` | Khay tiện ích nổi để mở ứng dụng, URL, phím tắt và tạo QR offline. |
+| [QuickControl](projects/QuickControl/README.md) | `0.2.0~beta7` | Thanh Control Center 4×1, hai khay tiện ích và sao lưu bố cục. |
+| [SenLyrics Studio](projects/SenLyrics/README.md) | `0.3.2` | Đồng bộ lời theo dòng/từ, nghe thử và xuất LRC. |
 
 Xem tài liệu của từng dự án để biết tính năng, cách cấu hình, phụ thuộc và những giới hạn hiện tại.
 
 ## Tương thích
 
-Các gói hiện được phát triển cho cấu hình sau:
+SwipeX, ShareWifi và QuickControl dành cho cấu hình sau. Người dùng SenSwipe có thể cập nhật trực tiếp lên SwipeX qua Sileo.
 
 | Thành phần | Yêu cầu |
 | --- | --- |
@@ -65,9 +66,9 @@ Các gói hiện được phát triển cho cấu hình sau:
 | Kiến trúc gói | `iphoneos-arm64` |
 | Trình quản lý gói | Sileo |
 
-Các phiên bản hiện tại đang ở giai đoạn **beta**. Khả năng tương thích với thiết bị, phiên bản iOS hoặc môi trường jailbreak khác chưa được xác nhận.
+SenLyrics Studio là ứng dụng rootless cho `iphoneos-arm64`. Gói khai báo iOS 15.0 trở lên. Bài thử giao diện 0.3.2 còn dừng ở bộ đếm 1/2 sau thao tác bấm beat theo dòng.
 
-QuickControl hiện chưa được kiểm chứng trên thiết bị thực. Thông tin kiểm thử chi tiết được ghi trong tài liệu của từng tweak.
+QuickControl beta 7 đã qua kiểm tra gói và bố cục khai báo 4×1. Bốn nút Control Center còn chờ kiểm tra trên máy thật. Thông tin kiểm thử chi tiết được ghi trong tài liệu của từng tweak.
 
 Một số tính năng Control Center cần [CCSupport](https://opa334.github.io/) từ nguồn của opa334. Kiểm tra mục phụ thuộc của gói trước khi cài đặt.
 

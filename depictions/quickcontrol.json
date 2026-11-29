@@ -13,12 +13,12 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Khay tiện ích nổi, mở nhanh ứng dụng, URL và phím tắt.\n\n- Khay kính mờ, tay nắm đổi cạnh và kéo dọc.\n- Tối đa 12 nút tùy chỉnh; tích hợp điều khiển ShareWifi 0.2.x.\n- QR văn bản/đường dẫn offline và nút mở khay Control Center."
+          "markdown": "Khay tiện ích nổi và thanh Control Center 4 nút cho iPhone 7 Plus.\n\n- Wi-Fi, Bluetooth, dữ liệu di động và Respring nằm trên một hàng 4×1. Nhấn giữ để mở rộng, ô Phát Wi-Fi đặt cạnh AirDrop.\n- Hai khay Cá nhân và Giao hàng, 4–50 mục mỗi khay, hỗ trợ ảnh, SVG và sao lưu bố cục.\n- Cần CCSupport 1.3.10 trở lên cho Control Center và ShareWifi 0.2.1 trở lên để điều khiển kết nối."
         },
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản",
-          "text": "0.1.0~beta1"
+          "text": "0.2.0~beta7"
         },
         {
           "class": "DepictionTableTextView",
@@ -37,11 +37,11 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "Trạng thái beta"
+          "title": "Tình trạng kiểm thử"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Đã biên dịch, chạy kiểm tra host và kiểm tra gói. Chưa chạy trên iPhone thật.\n\nRespring sau khi cài. Không dành cho iPhone chưa jailbreak."
+          "markdown": "Đã xác minh gói, chữ ký arm64 và kích thước 4×1 ở cả hai hướng màn hình. Từng nút và trạng thái AirDrop trong Control Center còn cần xác nhận trên iPhone thật.\n\nRespring sau khi cài."
         },
         {
           "class": "DepictionTableButtonView",
@@ -57,11 +57,11 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "0.1.0~beta1"
+          "title": "0.2.0~beta7"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- Bản beta đầu: khay nổi, cấu hình, QR offline và module Control Center."
+          "markdown": "- Beta 7 bố trí bốn nút ở dạng thu gọn, chuyển Phát Wi-Fi vào lưới mở rộng cạnh AirDrop.\n- So với 0.1.0 beta 1, thêm hai khay, sao lưu/khôi phục, giới hạn 4–50 mục và nhiều lựa chọn biểu tượng."
         }
       ]
     }

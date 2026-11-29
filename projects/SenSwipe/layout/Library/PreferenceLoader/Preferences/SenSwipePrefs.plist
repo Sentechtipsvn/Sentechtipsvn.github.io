@@ -4,5 +4,5 @@
 <key>bundle</key><string>SenSwipePrefs</string>
 <key>cell</key><string>PSLinkCell</string>
 <key>detail</key><string>SENSRootListController</string>
-<key>label</key><string>SenSwipe</string>
+<key>label</key><string>SwipeX</string>
 </dict></dict></plist>

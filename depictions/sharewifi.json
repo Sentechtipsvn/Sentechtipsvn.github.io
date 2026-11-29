@@ -37,11 +37,11 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "Trạng thái beta"
+          "title": "Tình trạng kiểm thử"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Bản 0.2.1 đã biên dịch, qua kiểm tra logic và gói cài. Công tắc riêng và Haptic Touch mới cần xác nhận trên iPhone thật. Giữ tương thích QuickControl 0.1.0.\n\nRespring sau khi cài. Không dành cho iPhone chưa jailbreak."
+          "markdown": "Bản 0.2.1 đã biên dịch, qua kiểm tra logic và gói cài. Công tắc riêng và Haptic Touch mới cần xác nhận trên iPhone thật. Giữ tương thích QuickControl 0.1.0.\n\nRespring sau khi cài."
         },
         {
           "class": "DepictionTableButtonView",

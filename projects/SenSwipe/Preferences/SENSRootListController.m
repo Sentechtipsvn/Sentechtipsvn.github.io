@@ -17,7 +17,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"SenSwipe";
+    self.title = @"SwipeX";
     self.view.tintColor = [UIColor colorWithRed:0.12 green:0.65 blue:0.39 alpha:1.0];
 }
 

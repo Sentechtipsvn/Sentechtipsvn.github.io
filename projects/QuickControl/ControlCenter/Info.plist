@@ -11,14 +11,14 @@
 			<key>Height</key>
 			<integer>1</integer>
 			<key>Width</key>
-			<integer>1</integer>
+			<integer>4</integer>
 		</dict>
 		<key>Portrait</key>
 		<dict>
 			<key>Height</key>
 			<integer>1</integer>
 			<key>Width</key>
-			<integer>1</integer>
+			<integer>4</integer>
 		</dict>
 	</dict>
 	<key>CFBundleDisplayName</key>
@@ -38,13 +38,13 @@
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.1.0</string>
+	<string>0.2.0</string>
 	<key>CFBundleSupportedPlatforms</key>
 	<array>
 		<string>iPhoneOS</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>8</string>
 	<key>MinimumOSVersion</key>
 	<string>15.0</string>
 	<key>NSPrincipalClass</key>

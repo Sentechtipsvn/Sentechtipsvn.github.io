@@ -9,7 +9,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "SenSwipe"
+          "title": "SwipeX"
         },
         {
           "class": "DepictionMarkdownView",
@@ -18,7 +18,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản",
-          "text": "0.1.0~beta1"
+          "text": "0.1.0~beta2"
         },
         {
           "class": "DepictionTableTextView",
@@ -37,11 +37,11 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "Trạng thái beta"
+          "title": "Tình trạng kiểm thử"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Đã có phản hồi cử chỉ chạy mượt trên iPhone 7 Plus của tác giả. Các tình huống khác vẫn cần kiểm thử.\n\nRespring sau khi cài. Không dành cho iPhone chưa jailbreak."
+          "markdown": "Cử chỉ đã có phản hồi hoạt động trên iPhone 7 Plus. Việc nâng cấp và hiển thị tên SwipeX trong Cài đặt ở beta 2 còn cần xác nhận trên máy.\n\nRespring sau khi cài."
         },
         {
           "class": "DepictionTableButtonView",
@@ -57,11 +57,11 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "0.1.0~beta1"
+          "title": "0.1.0~beta2"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- Bản beta đầu: cử chỉ Home, tùy chọn Control Center và Home bar."
+          "markdown": "- Đổi tên SenSwipe thành SwipeX trong Sileo và Cài đặt.\n- Giữ mã gói và các tùy chọn cử chỉ đã lưu để Sileo nâng cấp tại chỗ."
         }
       ]
     }

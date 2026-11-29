@@ -71,9 +71,10 @@ def main():
             if entry['architecture'] != 'iphoneos-arm64':
                 raise ValueError('Unsupported package architecture')
             packages.append(entry['package'])
-        if set(packages) != {'vn.sentechtips.quickcontrol', 'vn.sentechtips.sharewifi', 'vn.sentechtips.senswipe'}:
-            raise ValueError('Sileo parser did not read all three tweaks')
-        print('PASS: actual Sileo 2.5.1 C parser; Release guards; missing-Components regression; 12 hash matches; 3 packages.')
+        expected = {item['package'] for item in json.loads((ROOT / 'catalog.json').read_text())['packages']}
+        if set(packages) != expected or len(packages) != len(expected):
+            raise ValueError('Sileo parser did not read all catalog packages')
+        print(f'PASS: actual Sileo 2.5.1 C parser; Release guards; missing-Components regression; 12 hash matches; {len(packages)} packages.')
 
 
 if __name__ == '__main__':

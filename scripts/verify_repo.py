@@ -67,14 +67,20 @@ def main():
         for field, alg in [('MD5sum', 'md5'), ('SHA1', 'sha1'), ('SHA256', 'sha256')]:
             check(hashlib.new(alg, raw).hexdigest() == entry[field], f'Deb {field} mismatch')
         control = parse_control(subprocess.run(['dpkg-deb', '-f', str(path)], check=True, capture_output=True, text=True).stdout)
-        for field in ['Package', 'Version', 'Architecture', 'Depends']:
+        for field in ['Package', 'Name', 'Version', 'Architecture', 'Depends']:
             check(control[field] == entry[field], f'Index overrides actual {field}')
         check(entry['Architecture'] == 'iphoneos-arm64', 'Unexpected architecture')
         depiction_path = SITE / 'depictions' / Path(urlsplit(entry['SileoDepiction']).path).name
         depiction = json.loads(depiction_path.read_text())
         check(depiction['class'] == 'DepictionTabView' and len(depiction['tabs']) == 2, 'Invalid native depiction')
         check((SITE / 'icons' / Path(urlsplit(entry['Icon']).path).name).is_file(), 'Missing icon')
-    check(len(seen) == len(public['packages']) == 3, 'Expected exactly three current tweaks')
+    expected = {(item['package'], item['version'], 'iphoneos-arm64') for item in catalog['packages']}
+    published = {(item['package'], item['version'], 'iphoneos-arm64') for item in public['packages']}
+    check(seen == published == expected and len(seen) == len(catalog['packages']) == len(public['packages']),
+          'Package identities differ between indexes and catalog')
+    for item in catalog['packages']:
+        check((ROOT / 'sources' / item['source']).is_file(), 'Missing versioned source ZIP')
+        check((ROOT / 'projects' / item.get('project', item['name']) / 'README.md').is_file(), 'Missing package guide')
     release = parse_control((SITE / 'Release').read_text())
     check(release['Architectures'] == 'iphoneos-arm64', 'Wrong Release architecture')
     check('Components' in release and release['Components'].strip() == 'main', 'Sileo 2.5.1 requires Components in Release')
@@ -84,7 +90,7 @@ def main():
             digest, size, name = line.split()
             raw = (SITE / name).read_bytes()
             check(len(raw) == int(size) and hashlib.new(alg, raw).hexdigest() == digest, f'Release checksum mismatch: {name}')
-    print('PASS: 3 package identities/versions, .deb bytes, native depictions, icons, compressed indexes, Release hashes.')
+    print(f'PASS: {len(seen)} package identities/versions, .deb bytes, native depictions, icons, compressed indexes, Release hashes.')
 
 
 if __name__ == '__main__':

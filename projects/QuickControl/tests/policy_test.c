@@ -1,7 +1,22 @@
 #include "QCPolicy.h"
 #include <assert.h>
+#include "QCToolbarMotion.h"
 #include <stdio.h>
 int main(void) {
+    for(int mode=QCMotionStill;mode<=QCMotionLoop;mode++){
+        assert(QCVisibleMotion(mode,1,0,0)==QCMotionStill);
+        assert(QCVisibleMotion(mode,1,1,1)==QCMotionStill);
+        assert(QCVisibleMotion(mode,0,1,0)==QCMotionStill);
+        assert(QCVisibleMotion(mode,1,1,0)==(QCMotionMode)mode);
+    }
+    QCMotionMode last=QCMotionStill;
+    unsigned starts=0;
+    for(int poll=0;poll<10;poll++){
+        QCMotionMode next=QCVisibleMotion(QCMotionOnce,1,poll!=5,0);
+        if(QCMotionChanged(last,next) && next!=QCMotionStill)starts++;
+        last=next;
+    }
+    assert(starts==2); // first open and reopen, never the intervening polls
     assert(QCPosition(NAN)==0.5);assert(QCPosition(INFINITY)==0.5);
     assert(QCPosition(-200)==0.15);assert(QCPosition(20)==0.85);assert(QCPosition(.4)==.4);
     for(int lock=0;lock<2;lock++)for(int open=0;open<2;open++)for(int visible=0;visible<2;visible++)for(int over=0;over<2;over++) {

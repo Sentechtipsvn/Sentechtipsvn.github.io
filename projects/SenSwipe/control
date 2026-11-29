@@ -1,8 +1,8 @@
 Package: vn.sentechtips.senswipe
-Name: SenSwipe
-Version: 0.1.0~beta1
+Name: SwipeX
+Version: 0.1.0~beta2
 Architecture: iphoneos-arm64
-Description: Experimental native home gestures for iPhone 7 Plus on iOS 15.8.8. Keeps original device identity and keyboard layout. Device testing required.
+Description: Cử chỉ Home và đa nhiệm cho iPhone 7 Plus chạy iOS 15.8.8. Tùy chỉnh Control Center và thanh Home trong Cài đặt.
 Maintainer: Sentechtipsvn
 Author: Sentechtipsvn
 Section: Tweaks

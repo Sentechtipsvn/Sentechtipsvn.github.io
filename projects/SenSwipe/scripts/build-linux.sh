@@ -47,6 +47,6 @@ cp "$project_dir/LICENSE" "$docs_dir/copyright"
 find "$stage_dir" -type d -exec chmod 755 {} +
 find "$stage_dir" -type f -exec chmod 644 {} +
 chmod 755 "$inject_dir/SenSwipe.dylib" "$prefs_dir/SenSwipePrefs"
-package_path="$project_dir/packages/SenSwipe-0.1.0-beta1-iphoneos-arm64.deb"
+package_path="$project_dir/packages/SwipeX-0.1.0-beta2-iphoneos-arm64.deb"
 dpkg-deb --root-owner-group -Zxz -z9 --build "$stage_dir" "$package_path"
 python3 "$project_dir/scripts/verify_package.py" "$package_path"
