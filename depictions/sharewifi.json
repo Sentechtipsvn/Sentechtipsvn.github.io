@@ -13,7 +13,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Công tắc từng kết nối, menu Haptic Touch và chia sẻ mạng một chạm.\n\n- Bốn nút gạt riêng kiểu Cài đặt iOS, phản ánh trạng thái đọc lại.\n- Menu nhấn giữ biểu tượng bật/tắt từng kết nối; tùy chọn ẩn/hiện từng mục.\n- Giữ nút bật/tắt cả bộ, ba chế độ dừng, Hoàn tác và Control Center.\n- Số kết nối hệ thống, danh sách ARP/DHCP và tên riêng thiết bị."
+          "markdown": "Điều khiển từng kết nối hoặc bật chia sẻ mạng một chạm.\n\n- Bốn nút gạt riêng kiểu Cài đặt iOS, phản ánh trạng thái đọc lại.\n- Menu nhấn giữ biểu tượng bật/tắt từng kết nối; tùy chọn ẩn/hiện từng mục.\n- Giữ nút bật/tắt cả bộ, ba chế độ dừng, Hoàn tác và Control Center.\n- Số kết nối hệ thống, danh sách ARP/DHCP và tên riêng thiết bị."
         },
         {
           "class": "DepictionTableTextView",
@@ -41,12 +41,12 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Bản 0.2.1 đã biên dịch, qua kiểm tra logic và gói cài. Công tắc riêng và Haptic Touch mới cần xác nhận trên iPhone thật. Giữ tương thích QuickControl 0.1.0.\n\nRespring sau khi cài."
+          "markdown": "Bản 0.1.1 đã có phản hồi sử dụng trên máy thật. Bản 0.2.1 đã qua kiểm tra gói và logic. Hai bổ sung đang chờ xác nhận trên thiết bị là công tắc riêng và menu nhấn giữ.\n\nRespring sau khi cài."
         },
         {
           "class": "DepictionTableButtonView",
-          "title": "Hướng dẫn và mã nguồn",
-          "action": "https://github.com/Sentechtipsvn/Sentechtipsvn.github.io/blob/master/projects/ShareWifi/README.md",
+          "title": "Hướng dẫn sử dụng",
+          "action": "https://sentechtipsvn.github.io/guides/sharewifi.html",
           "openExternal": 1
         }
       ]

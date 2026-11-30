@@ -13,7 +13,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Đồng bộ lời theo từng dòng hoặc từng từ và xuất LRC trên iPhone.\n\n- Nhập MP3 và tệp lời, phát nhạc, bấm beat rồi nghe lại.\n- Xem và chỉnh mốc thời gian, xuất LRC theo dòng hoặc từng từ.\n- Giao diện tiếng Việt hỗ trợ sáng/tối."
+          "markdown": "Bấm beat để đồng bộ lời theo dòng hoặc từng từ, nghe lại và xuất LRC trên iPhone.\n\n- Nhập MP3 và tệp lời, phát nhạc, bấm beat rồi nghe lại.\n- Xem và chỉnh mốc thời gian, xuất LRC theo dòng hoặc từng từ.\n- Giao diện tiếng Việt hỗ trợ sáng/tối."
         },
         {
           "class": "DepictionTableTextView",
@@ -41,12 +41,12 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Đã kiểm tra nhập MP3, trình biên tập, xuất LRC và đóng gói. Bài thử iPhone giả lập của 0.3.2 dừng khi chờ bộ đếm 1/2 sau thao tác bấm beat theo dòng. Bản trước đã xuất LRC theo dòng chạy trong SingNow.\n\nSau khi cài, mở SenLyrics Studio từ Màn hình chính."
+          "markdown": "Luồng nhập MP3/TXT, đồng bộ dòng và xuất LRC đã được thử với SingNow ở bản trước. Bản 0.3.2 đã qua kiểm tra nhập MP3 và xuất LRC. Bài thử giả lập còn dừng khi chờ bộ đếm 1/2 sau thao tác bấm beat theo dòng.\n\nSau khi cài, mở SenLyrics Studio từ Màn hình chính."
         },
         {
           "class": "DepictionTableButtonView",
-          "title": "Hướng dẫn và mã nguồn",
-          "action": "https://github.com/Sentechtipsvn/Sentechtipsvn.github.io/blob/master/projects/SenLyrics/README.md",
+          "title": "Hướng dẫn sử dụng",
+          "action": "https://sentechtipsvn.github.io/guides/senlyrics.html",
           "openExternal": 1
         }
       ]

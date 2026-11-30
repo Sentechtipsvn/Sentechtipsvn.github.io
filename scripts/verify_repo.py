@@ -3,6 +3,7 @@
 import bz2
 import gzip
 import hashlib
+from html import escape
 from html.parser import HTMLParser
 import json
 import lzma
@@ -72,6 +73,9 @@ def main():
         check(entry['Architecture'] == 'iphoneos-arm64', 'Unexpected architecture')
         depiction_path = SITE / 'depictions' / Path(urlsplit(entry['SileoDepiction']).path).name
         depiction = json.loads(depiction_path.read_text())
+        guide_path = next(item['guide_path'] for item in catalog['packages'] if item['package'] == entry['Package'])
+        check(entry['Depiction'].endswith('/' + guide_path) and entry['Homepage'] == entry['Depiction'], 'Unexpected guide URL')
+        check(any(view.get('action') == entry['Depiction'] for view in depiction['tabs'][0]['views']), 'Missing user guide button')
         check(depiction['class'] == 'DepictionTabView' and len(depiction['tabs']) == 2, 'Invalid native depiction')
         check((SITE / 'icons' / Path(urlsplit(entry['Icon']).path).name).is_file(), 'Missing icon')
     expected = {(item['package'], item['version'], 'iphoneos-arm64') for item in catalog['packages']}
@@ -79,8 +83,9 @@ def main():
     check(seen == published == expected and len(seen) == len(catalog['packages']) == len(public['packages']),
           'Package identities differ between indexes and catalog')
     for item in catalog['packages']:
-        check((ROOT / 'sources' / item['source']).is_file(), 'Missing versioned source ZIP')
-        check((ROOT / 'projects' / item.get('project', item['name']) / 'README.md').is_file(), 'Missing package guide')
+        guide = SITE / item['guide_path']
+        check(guide.is_file(), 'Missing package guide')
+        check(all(escape(step) in guide.read_text() for step in item['steps']), 'Missing usage instructions')
     release = parse_control((SITE / 'Release').read_text())
     check(release['Architectures'] == 'iphoneos-arm64', 'Wrong Release architecture')
     check('Components' in release and release['Components'].strip() == 'main', 'Sileo 2.5.1 requires Components in Release')

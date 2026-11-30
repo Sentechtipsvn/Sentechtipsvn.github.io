@@ -1,6 +1,0 @@
-#!/bin/sh
-set -e
-if [ "$1" = configure ] && [ -x /var/jb/usr/bin/uicache ]; then
-    /var/jb/usr/bin/uicache -p /var/jb/Applications/QuickControl.app || true
-fi
-exit 0

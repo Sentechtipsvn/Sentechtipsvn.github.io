@@ -13,7 +13,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Cử chỉ Home kiểu iPhone X, giữ nhận diện và bố cục bàn phím gốc.\n\n- Vuốt về Home và mở đa nhiệm bằng cơ chế native.\n- Tùy chọn Control Center góc phải và thanh Home.\n- Giới hạn can thiệp vào SpringBoard."
+          "markdown": "Vuốt từ cạnh dưới để về Màn hình chính hoặc mở trình đa nhiệm trên iPhone 7 Plus.\n\n- Vuốt lên để về Home, vuốt lên rồi giữ để mở đa nhiệm.\n- Có thể chuyển Trung tâm điều khiển sang góc trên phải và chọn hiển thị thanh Home."
         },
         {
           "class": "DepictionTableTextView",
@@ -41,12 +41,12 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Cử chỉ đã có phản hồi hoạt động trên iPhone 7 Plus. Việc nâng cấp và hiển thị tên SwipeX trong Cài đặt ở beta 2 còn cần xác nhận trên máy.\n\nRespring sau khi cài."
+          "markdown": "Cử chỉ đã có phản hồi hoạt động trên iPhone 7 Plus ở bản SenSwipe trước. Gói beta 2 đã qua kiểm tra đóng gói. Việc nâng cấp và sử dụng bản đổi tên trên máy thật đang chờ xác nhận.\n\nRespring sau khi cài."
         },
         {
           "class": "DepictionTableButtonView",
-          "title": "Hướng dẫn và mã nguồn",
-          "action": "https://github.com/Sentechtipsvn/Sentechtipsvn.github.io/blob/master/projects/SenSwipe/README.md",
+          "title": "Hướng dẫn sử dụng",
+          "action": "https://sentechtipsvn.github.io/guides/swipex.html",
           "openExternal": 1
         }
       ]
@@ -61,7 +61,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- Đổi tên SenSwipe thành SwipeX trong Sileo và Cài đặt.\n- Giữ mã gói và các tùy chọn cử chỉ đã lưu để Sileo nâng cấp tại chỗ."
+          "markdown": "- SenSwipe đổi tên thành SwipeX trong Sileo và Cài đặt.\n- Bản beta 2 giữ cách vuốt và các tùy chọn của beta 1. Sileo nhận bản nâng cấp qua cùng mã gói."
         }
       ]
     }

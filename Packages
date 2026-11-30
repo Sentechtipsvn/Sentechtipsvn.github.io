@@ -26,9 +26,9 @@ Description: Đồng bộ lời nhạc theo từng dòng và từng từ, xuất
  © Sentechtipsvn.
 Author: Sentechtipsvn
 Name: SenLyrics Studio
-Homepage: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io
+Homepage: https://sentechtipsvn.github.io/guides/senlyrics.html
 Icon: https://sentechtipsvn.github.io/icons/senlyrics.png
-Depiction: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io/blob/master/projects/SenLyrics/README.md
+Depiction: https://sentechtipsvn.github.io/guides/senlyrics.html
 SileoDepiction: https://sentechtipsvn.github.io/depictions/senlyrics.json
 
 Package: vn.sentechtips.quickcontrol
@@ -46,9 +46,9 @@ Description: Floating utility shelf and configurable launcher for iPhone 7 Plus 
 Tag: role::enduser
 Author: Sentechtipsvn
 Name: QuickControl
-Homepage: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io
+Homepage: https://sentechtipsvn.github.io/guides/quickcontrol.html
 Icon: https://sentechtipsvn.github.io/icons/quickcontrol.png
-Depiction: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io/blob/master/projects/QuickControl/README.md
+Depiction: https://sentechtipsvn.github.io/guides/quickcontrol.html
 SileoDepiction: https://sentechtipsvn.github.io/depictions/quickcontrol.json
 
 Package: vn.sentechtips.senswipe
@@ -66,9 +66,9 @@ Description: Cử chỉ Home và đa nhiệm cho iPhone 7 Plus chạy iOS 15.8.8
 Tag: role::enduser
 Author: Sentechtipsvn
 Name: SwipeX
-Homepage: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io
+Homepage: https://sentechtipsvn.github.io/guides/swipex.html
 Icon: https://sentechtipsvn.github.io/icons/senswipe.png
-Depiction: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io/blob/master/projects/SenSwipe/README.md
+Depiction: https://sentechtipsvn.github.io/guides/swipex.html
 SileoDepiction: https://sentechtipsvn.github.io/depictions/senswipe.json
 
 Package: vn.sentechtips.sharewifi
@@ -86,8 +86,8 @@ Description: Individual radio switches, Home Screen Haptic Touch and one-tap cel
 Tag: role::enduser
 Author: Sentechtipsvn
 Name: ShareWifi
-Homepage: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io
+Homepage: https://sentechtipsvn.github.io/guides/sharewifi.html
 Icon: https://sentechtipsvn.github.io/icons/sharewifi.png
-Depiction: https://github.com/Sentechtipsvn/Sentechtipsvn.github.io/blob/master/projects/ShareWifi/README.md
+Depiction: https://sentechtipsvn.github.io/guides/sharewifi.html
 SileoDepiction: https://sentechtipsvn.github.io/depictions/sharewifi.json
 
