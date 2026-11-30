@@ -113,6 +113,39 @@
         "Dùng Nghe lại để kiểm tra thời điểm chạy chữ. Mở menu tác vụ để xem hoặc xuất LRC."
       ],
       "guide_path": "guides/senlyrics.html"
+    },
+    {
+      "slug": "iparanger-vn",
+      "name": "IPARanger VN",
+      "version": "2.8.2+vn0.4.3-1",
+      "file": "IPARanger-VN-2.8.2-vn0.4.3-1-iphoneos-arm64.deb",
+      "package": "com.sentechtipsvn.iparanger",
+      "icon": "iparanger-vn.png",
+      "guide_path": "guides/iparanger-vn.html",
+      "summary": "Tìm ứng dụng theo vùng Apple ID, chọn phiên bản và quản lý thư viện IPA ngay trên iPhone.",
+      "features": [
+        "Giao diện tiếng Việt và tiếng Anh.",
+        "Tìm, chọn phiên bản, tải bằng Apple ID có quyền và xuất tệp từ thư viện.",
+        "Quản lý IPA tải về và IPA đã giải mã mà người dùng nhập vào."
+      ],
+      "firmware": [
+        "firmware (>= 15.0)"
+      ],
+      "system": "iOS 15.0 trở lên theo yêu cầu của gói",
+      "device": "Mục tiêu kiểm thử: iPhone 7 Plus · iOS 15.8.8",
+      "environment": "Jailbreak rootless · arm64",
+      "install": "Sau khi cài, mở IPARanger VN từ Màn hình chính.",
+      "status": "Bản 0.4.3 đã có phản hồi trên iPhone 7 Plus với mã cũ. Bản đóng gói -1 mang mã Sentechtipsvn đang chờ kiểm tra đăng nhập, thư viện và tải IPA sau khi cài trên thiết bị.",
+      "changelog": [
+        "Đổi mã gói Sileo, Bundle ID và mã nhận diện trong chữ ký sang com.sentechtipsvn.iparanger.",
+        "Cài ứng dụng vào thư mục riêng IPARangerVN.app. Tiếp tục sử dụng vị trí thư viện IPA của bản VN trước.",
+        "Giữ nền chức năng 0.4.3. Bản Việt hóa dựa trên IPARanger của 0xkuj và ipatool của Majd Alfhaily."
+      ],
+      "steps": [
+        "Trước khi gỡ bản cũ, xuất các IPA cần giữ sang Tệp.",
+        "Gỡ IPARanger VN mang mã cũ, làm mới nguồn Sentechtipsvn trong Sileo rồi tìm và cài IPARanger VN. Kiểm tra mã gói com.sentechtipsvn.iparanger.",
+        "Mở ứng dụng, kiểm tra thư viện, vùng cửa hàng và ngôn ngữ. Đăng nhập lại nếu được yêu cầu, rồi thử tải một ứng dụng bằng Apple ID của mình."
+      ]
     }
   ]
 }

@@ -1,0 +1,69 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tintColor": "#168A61",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Giới thiệu",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "IPARanger VN"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Tìm ứng dụng theo vùng Apple ID, chọn phiên bản và quản lý thư viện IPA ngay trên iPhone.\n\n- Giao diện tiếng Việt và tiếng Anh.\n- Tìm, chọn phiên bản, tải bằng Apple ID có quyền và xuất tệp từ thư viện.\n- Quản lý IPA tải về và IPA đã giải mã mà người dùng nhập vào."
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Phiên bản",
+          "text": "2.8.2+vn0.4.3-1"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Thiết bị",
+          "text": "Mục tiêu kiểm thử: iPhone 7 Plus · iOS 15.8.8"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Hệ điều hành",
+          "text": "iOS 15.0 trở lên theo yêu cầu của gói"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Môi trường",
+          "text": "Jailbreak rootless · arm64"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Tình trạng kiểm thử"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Bản 0.4.3 đã có phản hồi trên iPhone 7 Plus với mã cũ. Bản đóng gói -1 mang mã Sentechtipsvn đang chờ kiểm tra đăng nhập, thư viện và tải IPA sau khi cài trên thiết bị.\n\nSau khi cài, mở IPARanger VN từ Màn hình chính."
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Hướng dẫn sử dụng",
+          "action": "https://sentechtipsvn.github.io/guides/iparanger-vn.html",
+          "openExternal": 1
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Thay đổi",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "2.8.2+vn0.4.3-1"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Đổi mã gói Sileo, Bundle ID và mã nhận diện trong chữ ký sang com.sentechtipsvn.iparanger.\n- Cài ứng dụng vào thư mục riêng IPARangerVN.app. Tiếp tục sử dụng vị trí thư viện IPA của bản VN trước.\n- Giữ nền chức năng 0.4.3. Bản Việt hóa dựa trên IPARanger của 0xkuj và ipatool của Majd Alfhaily."
+        }
+      ]
+    }
+  ]
+}

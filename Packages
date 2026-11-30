@@ -1,3 +1,24 @@
+Package: com.sentechtipsvn.iparanger
+Version: 2.8.2+vn0.4.3-1
+Architecture: iphoneos-arm64
+Maintainer: Sentechtipsvn
+Installed-Size: 46513
+Depends: firmware (>= 15.0), gawk, unzip, plutil, uikittools
+Filename: ./debs/IPARanger-VN-2.8.2-vn0.4.3-1-iphoneos-arm64.deb
+Size: 15298784
+MD5sum: 65188ff679a181e98055199a96244368
+SHA1: 8e1726f5ff13169229ddefa7cf4b0368c355b187
+SHA256: 20d86fb3d56b3c6de33c820ce0a9e38dd07a36fb24db2cab38bbee130b130ed9
+Section: Applications
+Description: Tìm phiên bản ứng dụng và quản lý IPA bằng Apple ID trên iPhone.
+ Bản tiếng Việt và tiếng Anh, hỗ trợ chọn phiên bản, xuất tệp và quản lý thư viện IPA.
+Author: 0xkuj, Sentechtipsvn
+Name: IPARanger VN
+Homepage: https://sentechtipsvn.github.io/guides/iparanger-vn.html
+Icon: https://sentechtipsvn.github.io/icons/iparanger-vn.png
+Depiction: https://sentechtipsvn.github.io/guides/iparanger-vn.html
+SileoDepiction: https://sentechtipsvn.github.io/depictions/iparanger-vn.json
+
 Package: com.sentechtipsvn.senlyrics
 Version: 0.3.2
 Architecture: iphoneos-arm64
