@@ -7,7 +7,7 @@ Cài đặt và cập nhật tiện ích cho iPhone đã jailbreak từ [nguồn
 | SwipeX | 0.1.0 beta 2 | [Cách sử dụng](https://sentechtipsvn.github.io/guides/swipex.html) |
 | ShareWifi | 0.2.1 beta 1 | [Cách sử dụng](https://sentechtipsvn.github.io/guides/sharewifi.html) |
 | QuickControl | 0.2.0 beta 7 | [Cách sử dụng](https://sentechtipsvn.github.io/guides/quickcontrol.html) |
-| SenLyrics Studio | 0.3.6 | [Cách sử dụng](https://sentechtipsvn.github.io/guides/senlyrics.html) |
+| SenLyrics Studio | 0.3.7 | [Cách sử dụng](https://sentechtipsvn.github.io/guides/senlyrics.html) |
 | IPARanger VN | `2.8.2+vn0.4.3-1` | [Cách sử dụng](https://sentechtipsvn.github.io/guides/iparanger-vn.html) |
 
 Trang từng gói ghi thiết bị tương thích, cách sử dụng, thay đổi của phiên bản và kết quả kiểm thử. Khi báo lỗi, vui lòng cho biết tên gói, phiên bản, thiết bị, bản iOS và các bước gặp lỗi. [Gửi phản hồi](https://github.com/Sentechtipsvn/Sentechtipsvn.github.io/issues).
