@@ -84,8 +84,8 @@
     {
       "slug": "senlyrics",
       "name": "SenLyrics Studio",
-      "version": "0.3.2",
-      "file": "SenLyrics-0.3.2-iphoneos-arm64.deb",
+      "version": "0.3.5",
+      "file": "SenLyrics-0.3.5-iphoneos-arm64.deb",
       "package": "com.sentechtipsvn.senlyrics",
       "icon": "senlyrics.png",
       "summary": "Bấm beat để đồng bộ lời theo dòng hoặc từng từ, nghe lại và xuất LRC trên iPhone.",
@@ -101,16 +101,17 @@
       "device": "iPhone · gói iphoneos-arm64",
       "environment": "Jailbreak rootless",
       "install": "Sau khi cài, mở SenLyrics Studio từ Màn hình chính.",
-      "status": "Luồng nhập MP3/TXT, đồng bộ dòng và xuất LRC đã được thử với SingNow ở bản trước. Bản 0.3.2 đã qua kiểm tra nhập MP3 và xuất LRC. Bài thử giả lập còn dừng khi chờ bộ đếm 1/2 sau thao tác bấm beat theo dòng.",
+      "status": "Bản 0.3.5 đã vượt qua kiểm thử mở ứng dụng, nhập MP3 và lời, đồng bộ từng dòng và từng từ, nghe lại trên iPhone 16 Pro mô phỏng chạy iOS 18.5. Trình biên tập đã được kiểm tra xuất LRC. iPhone 11 chạy iOS 18.6.2 đang chờ xác nhận trên máy thật.",
       "changelog": [
-        "0.3.2 thêm nốt nhạc vàng cho nút Pro, ảnh đại diện và nền gợn sóng, mô tả gói tiếng Việt.",
-        "0.3.1 thêm giao diện xanh sáng/tối, Cài đặt và trang giới thiệu Pro.",
-        "0.3.0 bổ sung biên tập theo dòng/từ, nghe thử và xuất LRC."
+        "Sửa lỗi trình biên tập có thể ngừng mở khi bản nháp chứa dòng bị hỏng.",
+        "Nút + nhận thao tác khi giao diện Nhạc sẵn sàng. Nút Xuất LRC nằm cạnh nút Đồng bộ theo nhạc.",
+        "Bánh răng mở tùy chọn giao diện, tự căn dòng, hiện mốc thời gian và lối tắt đến Cài đặt iOS."
       ],
       "steps": [
         "Nhấn dấu + để nhập nhạc MP3 và tệp lời. Chọn Từng dòng hoặc Từng từ.",
         "Nhấn Phát, sau đó nhấn Đồng bộ theo nhạc khi tới dòng hoặc từ cần đánh dấu.",
-        "Dùng Nghe lại để kiểm tra thời điểm chạy chữ. Mở menu tác vụ để xem hoặc xuất LRC."
+        "Dùng Nghe lại để kiểm tra lời chạy. Nhấn Xuất LRC bên cạnh nút Đồng bộ theo nhạc để lưu hoặc chia sẻ tệp.",
+        "Nhấn bánh răng ở góc trên bên phải để đổi giao diện hoặc chọn Mở Cài đặt iOS."
       ],
       "guide_path": "guides/senlyrics.html"
     },
