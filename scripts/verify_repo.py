@@ -83,6 +83,10 @@ def main():
     check(seen == published == expected and len(seen) == len(catalog['packages']) == len(public['packages']),
           'Package identities differ between indexes and catalog')
     for item in catalog['packages']:
+        for name, digest in item.get('previous_downloads', {}).items():
+            check(Path(name).name == name and name != item['file'], 'Invalid old download name')
+            check(hashlib.sha256((SITE / 'debs' / name).read_bytes()).hexdigest() == digest,
+                  f'Old Sileo download missing or changed: {name}')
         guide = SITE / item['guide_path']
         check(guide.is_file(), 'Missing package guide')
         check(all(escape(step) in guide.read_text() for step in item['steps']), 'Missing usage instructions')

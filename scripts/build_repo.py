@@ -79,14 +79,21 @@ def main():
     by_id = {e['package']: e for e in entries}
     if len(by_id) != len(entries):
         raise ValueError('Duplicate package ID in catalog')
-    actual = list((SITE / 'debs').glob('*.deb'))
-    if {p.name for p in actual} != {e['file'] for e in entries}:
-        raise ValueError('Deb files and catalog differ; archive retired builds outside debs')
+    previous = {name: digest for e in entries for name, digest in e.get('previous_downloads', {}).items()}
+    active = {e['file'] for e in entries}
+    actual = {p.name for p in (SITE / 'debs').glob('*.deb')}
+    if actual != active | previous.keys() or active.intersection(previous):
+        raise ValueError('Package files differ from the active and retained downloads in the catalog')
+    for name, digest in previous.items():
+        if hashlib.sha256((SITE / 'debs' / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f'Retained package changed: {name}')
     scanned = run('dpkg-scanpackages', '--multiversion', 'debs', cwd=SITE)
     paragraphs = []
     public = []
     for paragraph in scanned.strip().split('\n\n'):
         fields = parse_control(paragraph)
+        if Path(fields['Filename']).name in previous:
+            continue
         e = by_id[fields['Package']]
         if fields['Version'] != e['version'] or fields['Architecture'] != 'iphoneos-arm64':
             raise ValueError(f'Unexpected version/architecture: {e["name"]}')

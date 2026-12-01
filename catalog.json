@@ -112,7 +112,12 @@
         "Dùng Nghe lại để kiểm tra lời chạy. Nhấn Xuất LRC bên cạnh nút Đồng bộ theo nhạc để lưu hoặc chia sẻ tệp.",
         "Nhấn bánh răng ở góc trên bên phải để đổi giao diện hoặc chọn Mở Cài đặt iOS."
       ],
-      "guide_path": "guides/senlyrics.html"
+      "guide_path": "guides/senlyrics.html",
+      "previous_downloads": {
+        "SenLyrics-0.3.2-iphoneos-arm64.deb": "dfa7460bb2d132d3176cdcd30a36ceda2374293f110f9a8ab3ed0c4b615cdb1d",
+        "SenLyrics-0.3.5-iphoneos-arm64.deb": "632dbbca510328194d877be8941c0e1d0039740feee951d05fdd6b82d96c4914",
+        "SenLyrics-0.3.6-iphoneos-arm64.deb": "3bf5c267d7a68c8d460404cd8ba4443cbc4b1b843c2d34efe2a2982922f0ad3a"
+      }
     },
     {
       "slug": "iparanger-vn",
