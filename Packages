@@ -20,15 +20,15 @@ Depiction: https://sentechtipsvn.github.io/guides/iparanger-vn.html
 SileoDepiction: https://sentechtipsvn.github.io/depictions/iparanger-vn.json
 
 Package: com.sentechtipsvn.senlyrics
-Version: 0.3.5
+Version: 0.3.6
 Architecture: iphoneos-arm64
 Maintainer: Sentechtipsvn
 Depends: firmware (>= 15.0), uikittools
-Filename: ./debs/SenLyrics-0.3.5-iphoneos-arm64.deb
-Size: 52284
-MD5sum: fe2ece0c561a37237f554f336aeb915d
-SHA1: 04e831f49bfea01b2d5a8e55aeac53e32fd15605
-SHA256: 632dbbca510328194d877be8941c0e1d0039740feee951d05fdd6b82d96c4914
+Filename: ./debs/SenLyrics-0.3.6-iphoneos-arm64.deb
+Size: 54656
+MD5sum: d16baf9176b19bd5beeefea02d60ddb8
+SHA1: ae4368fe0fb31d3e790bb3a8e9e942dc04e4a09b
+SHA256: 3bf5c267d7a68c8d460404cd8ba4443cbc4b1b843c2d34efe2a2982922f0ad3a
 Section: Multimedia
 Description: Đồng bộ lời nhạc theo từng dòng và từng từ, xuất LRC.
  SenLyrics Studio là công cụ biên tập lời nhạc trên iPhone dành cho

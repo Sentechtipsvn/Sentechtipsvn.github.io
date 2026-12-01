@@ -2,11 +2,10 @@
 
 Bấm beat để đồng bộ lời theo dòng hoặc từng từ, nghe lại và xuất LRC trên iPhone.
 
-## Thay đổi trong 0.3.5
+## Thay đổi trong 0.3.6
 
-- Sửa lỗi trình biên tập có thể ngừng mở khi bản nháp chứa dòng bị hỏng.
-- Nút + nhận thao tác khi giao diện Nhạc sẵn sàng. Nút Xuất LRC nằm cạnh nút Đồng bộ theo nhạc.
-- Bánh răng mở tùy chọn giao diện, tự căn dòng, hiện mốc thời gian và lối tắt đến Cài đặt iOS.
+- Sau dòng “Đang mở SenLyrics Studio…”, ứng dụng kiểm tra khung hình của trình biên tập trước khi cho phép thao tác.
+- Nếu WebKit trả về khung hình trống, ứng dụng tạo lại WebView và nạp lại trình biên tập từ gói cài.
 
 ## Sử dụng
 
@@ -15,6 +14,6 @@ Bấm beat để đồng bộ lời theo dòng hoặc từng từ, nghe lại v�
 3. Dùng Nghe lại để kiểm tra lời chạy. Nhấn Xuất LRC bên cạnh nút Đồng bộ theo nhạc để lưu hoặc chia sẻ tệp.
 4. Nhấn bánh răng ở góc trên bên phải để đổi giao diện hoặc chọn Mở Cài đặt iOS.
 
-Bản 0.3.5 đã vượt qua kiểm thử mở ứng dụng, nhập MP3 và lời, đồng bộ từng dòng và từng từ, nghe lại trên iPhone 16 Pro mô phỏng chạy iOS 18.5. Trình biên tập đã được kiểm tra xuất LRC. iPhone 11 chạy iOS 18.6.2 đang chờ xác nhận trên máy thật.
+Đã kiểm thử trên iPhone 16 Pro mô phỏng chạy iOS 18.5. Khi khung hình đầu bị ép thành màu đen, ứng dụng tự nạp lại và nút Thêm mở được menu. Đã kiểm tra nhập nhạc, nhập lời và đồng bộ. Đang chờ xác nhận trên iPhone thật chạy iOS 18.6.2.
 
 [Hướng dẫn trên nguồn Sileo](https://sentechtipsvn.github.io/guides/senlyrics.html)

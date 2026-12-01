@@ -84,8 +84,8 @@
     {
       "slug": "senlyrics",
       "name": "SenLyrics Studio",
-      "version": "0.3.5",
-      "file": "SenLyrics-0.3.5-iphoneos-arm64.deb",
+      "version": "0.3.6",
+      "file": "SenLyrics-0.3.6-iphoneos-arm64.deb",
       "package": "com.sentechtipsvn.senlyrics",
       "icon": "senlyrics.png",
       "summary": "Bấm beat để đồng bộ lời theo dòng hoặc từng từ, nghe lại và xuất LRC trên iPhone.",
@@ -101,11 +101,10 @@
       "device": "iPhone · gói iphoneos-arm64",
       "environment": "Jailbreak rootless",
       "install": "Sau khi cài, mở SenLyrics Studio từ Màn hình chính.",
-      "status": "Bản 0.3.5 đã vượt qua kiểm thử mở ứng dụng, nhập MP3 và lời, đồng bộ từng dòng và từng từ, nghe lại trên iPhone 16 Pro mô phỏng chạy iOS 18.5. Trình biên tập đã được kiểm tra xuất LRC. iPhone 11 chạy iOS 18.6.2 đang chờ xác nhận trên máy thật.",
+      "status": "Đã kiểm thử trên iPhone 16 Pro mô phỏng chạy iOS 18.5. Khi khung hình đầu bị ép thành màu đen, ứng dụng tự nạp lại và nút Thêm mở được menu. Đã kiểm tra nhập nhạc, nhập lời và đồng bộ. Đang chờ xác nhận trên iPhone thật chạy iOS 18.6.2.",
       "changelog": [
-        "Sửa lỗi trình biên tập có thể ngừng mở khi bản nháp chứa dòng bị hỏng.",
-        "Nút + nhận thao tác khi giao diện Nhạc sẵn sàng. Nút Xuất LRC nằm cạnh nút Đồng bộ theo nhạc.",
-        "Bánh răng mở tùy chọn giao diện, tự căn dòng, hiện mốc thời gian và lối tắt đến Cài đặt iOS."
+        "Sau dòng “Đang mở SenLyrics Studio…”, ứng dụng kiểm tra khung hình của trình biên tập trước khi cho phép thao tác.",
+        "Nếu WebKit trả về khung hình trống, ứng dụng tạo lại WebView và nạp lại trình biên tập từ gói cài."
       ],
       "steps": [
         "Nhấn dấu + để nhập nhạc MP3 và tệp lời. Chọn Từng dòng hoặc Từng từ.",
