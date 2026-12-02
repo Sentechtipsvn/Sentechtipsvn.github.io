@@ -42,8 +42,8 @@
     {
       "slug": "senlyrics",
       "name": "SenLyrics Studio",
-      "version": "0.3.7",
-      "file": "SenLyrics-0.3.7-iphoneos-arm64.deb",
+      "version": "0.4.0",
+      "file": "SenLyrics-0.4.0-iphoneos-arm64.deb",
       "package": "com.sentechtipsvn.senlyrics",
       "icon": "senlyrics.png",
       "summary": "Bấm beat để đồng bộ lời theo dòng hoặc từng từ, nghe lại và xuất LRC trên iPhone.",
@@ -59,21 +59,28 @@
       "device": "iPhone · gói iphoneos-arm64",
       "environment": "Jailbreak rootless",
       "install": "Sau khi cài, mở SenLyrics Studio từ Màn hình chính.",
-      "status": "Đã kiểm thử trên iPhone 16 Pro mô phỏng chạy iOS 18.5: lỗi chụp khung hình khi mở tệp và khi nạp HTML nội tuyến, chụp quá hạn, khôi phục khung hình đen, nhập nhạc và đồng bộ lời. Đang chờ xác nhận trên iPhone thật chạy iOS 18.6.2.",
+      "status": "Đã kiểm thử nhập MP3, đồng bộ lời, nghe lại và mở lại bản nháp trên iPhone 16 Pro mô phỏng với iOS 18.5. Hai tab Nhạc và Cài đặt cũng đã chạy trên iPhone SE thế hệ 3 mô phỏng với iOS 18.5. Chưa kiểm thử trực tiếp trên iPhone 7 Plus và iPhone chạy iOS 18.6.2.",
       "changelog": [
-        "Sửa lỗi “Đã xảy ra lỗi không xác định” sau khi hiện “Đang mở…” trên iOS 18. Trình biên tập mở khi nút Thêm đã sẵn sàng dù WebKit không chụp được khung hình.",
-        "Nếu WebKit chụp được một khung hình trống, SenLyrics vẫn tự thử nạp lại giao diện."
+        "Nhạc và Cài đặt mở bằng giao diện iOS gốc. Tab Nhạc hiển thị ngay khi khởi động và không cần nạp HTML.",
+        "Cài đặt có tùy chọn giao diện, thư viện dự án, sao lưu JSON và khôi phục bản nháp 0.3.x.",
+        "Khôi phục đường dẫn gói cũ để Sileo có danh sách đã lưu vẫn tải được."
       ],
       "steps": [
-        "Nhấn dấu + để nhập nhạc MP3 và tệp lời. Chọn Từng dòng hoặc Từng từ.",
-        "Nhấn Phát, sau đó nhấn Đồng bộ theo nhạc khi tới dòng hoặc từ cần đánh dấu.",
-        "Dùng Nghe lại để kiểm tra lời chạy. Nhấn Xuất LRC bên cạnh nút Đồng bộ theo nhạc để lưu hoặc chia sẻ tệp.",
-        "Nhấn bánh răng ở góc trên bên phải để đổi giao diện hoặc chọn Mở Cài đặt iOS."
+        "Trong tab Nhạc, nhấn dấu + để nhập nhạc và lời bài hát.",
+        "Chọn Từng dòng hoặc Từng từ, nhấn Phát rồi nhấn Đồng bộ theo nhạc ở mỗi mốc. Chạm giữ dòng hoặc từ để sửa mốc.",
+        "Nhấn Nghe lại để kiểm tra lời chạy theo nhạc. Nhấn Xuất tệp để lưu hoặc chia sẻ LRC.",
+        "Vào Cài đặt để đổi giao diện, lưu dự án, nhập bản sao JSON hoặc chọn Khôi phục nháp 0.3.x."
       ],
       "guide_path": "guides/senlyrics.html",
-      "url": "https://sentechtipsvn.github.io/debs/SenLyrics-0.3.7-iphoneos-arm64.deb",
-      "size": 55044,
-      "sha256": "90a5138a54bb61881c2e94d02c03f27d2fa433e40ed961b015dadbbe59d29939",
+      "previous_downloads": {
+        "SenLyrics-0.3.2-iphoneos-arm64.deb": "dfa7460bb2d132d3176cdcd30a36ceda2374293f110f9a8ab3ed0c4b615cdb1d",
+        "SenLyrics-0.3.5-iphoneos-arm64.deb": "632dbbca510328194d877be8941c0e1d0039740feee951d05fdd6b82d96c4914",
+        "SenLyrics-0.3.6-iphoneos-arm64.deb": "3bf5c267d7a68c8d460404cd8ba4443cbc4b1b843c2d34efe2a2982922f0ad3a",
+        "SenLyrics-0.3.7-iphoneos-arm64.deb": "90a5138a54bb61881c2e94d02c03f27d2fa433e40ed961b015dadbbe59d29939"
+      },
+      "url": "https://sentechtipsvn.github.io/debs/SenLyrics-0.4.0-iphoneos-arm64.deb",
+      "size": 75400,
+      "sha256": "0b72793faffd2e395aff1da63edc9ea3d22c6978fd8eede945ae59cef4294b15",
       "guide": "https://sentechtipsvn.github.io/guides/senlyrics.html"
     },
     {
