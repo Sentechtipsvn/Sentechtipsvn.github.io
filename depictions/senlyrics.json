@@ -45,8 +45,14 @@
         },
         {
           "class": "DepictionTableButtonView",
-          "title": "Hướng dẫn sử dụng",
+          "title": "Chi tiết",
           "action": "https://sentechtipsvn.github.io/guides/senlyrics.html",
+          "openExternal": 1
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Liên hệ qua email",
+          "action": "mailto:hongocsen@icloud.com",
           "openExternal": 1
         }
       ]

@@ -8,3 +8,10 @@ nav, footer { font-size: .9rem; } header { margin-top: 2rem; } header img { bord
 h1 { font-size: 2rem; line-height: 1.2; margin: .6rem 0; } h2 { font-size: 1.2rem; margin: 0 0 .55rem; }
 section, footer { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.35rem; }
 p, ul, ol { margin: .45rem 0; } ul, ol { padding-left: 1.45rem; } li + li { margin-top: .45rem; }
+
+
+.version, .install p { font-size: .9rem; opacity: .8; }
+.install { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .7rem 1.2rem; border-radius: 13px; background: #168a61; color: #fff; text-decoration: none; font-weight: 600; }
+a:focus-visible { outline: 3px solid #007aff; outline-offset: 4px; }
+footer { margin-top: 2rem; overflow-wrap: anywhere; }

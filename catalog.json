@@ -2,7 +2,6 @@
   "name": "Sentechtipsvn Tweak",
   "canonical_url": "https://sentechtipsvn.github.io/",
   "pages_url": "https://sentechtipsvn.github.io/",
-  "repository": "https://github.com/Sentechtipsvn/Sentechtipsvn.github.io",
   "packages": [
     {
       "slug": "senswipe",
@@ -154,5 +153,6 @@
         "Mở ứng dụng, kiểm tra thư viện, vùng cửa hàng và ngôn ngữ. Đăng nhập lại nếu được yêu cầu, rồi thử tải một ứng dụng bằng Apple ID của mình."
       ]
     }
-  ]
+  ],
+  "support_email": "hongocsen@icloud.com"
 }

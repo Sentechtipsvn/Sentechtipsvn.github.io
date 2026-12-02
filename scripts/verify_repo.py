@@ -10,7 +10,7 @@ import lzma
 from pathlib import Path
 import subprocess
 from urllib.parse import urlsplit
-from build_repo import ROOT, SITE, parse_control
+from build_repo import ROOT, SITE, parse_control, support_url
 
 
 def check(ok, message):
@@ -41,8 +41,41 @@ class SourceLinks(HTMLParser):
             self.source += data
 
 
+class PublicPage(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        check('download' not in attrs, 'Web downloads must not be exposed')
+        if tag == 'a':
+            self.links.append(attrs.get('href', ''))
+
+
+def verify_public_pages(catalog):
+    canonical = catalog['canonical_url'].rstrip('/') + '/'
+    support = support_url(catalog)
+    add_source = 'sileo://source/' + canonical
+    guides = {item['guide_path'] for item in catalog['packages']}
+    for relative in ['index.html', *guides]:
+        content = (SITE / relative).read_text()
+        page = PublicPage()
+        page.feed(content)
+        allowed = {support, add_source} | (guides if relative == 'index.html' else {'../'})
+        check(set(page.links) <= allowed, f'Unexpected public link: {relative}')
+        check(support in page.links and add_source in page.links, f'Missing email/source link: {relative}')
+        check('github.com' not in content and '.deb' not in content, f'Source/download reference: {relative}')
+        if relative == 'index.html':
+            check(content.count('class="details"') == len(guides), 'Missing detail buttons')
+        else:
+            check(all(label in content for label in ['Giới thiệu', 'Chức năng chính', 'iOS hỗ trợ']), 'Missing detail section')
+            check(content.index('iOS hỗ trợ') < content.index('Thêm nguồn vào Sileo'), 'Source button must follow details')
+
+
 def main():
     catalog = json.loads((ROOT / 'catalog.json').read_text())
+    verify_public_pages(catalog)
     canonical = catalog['canonical_url'].rstrip('/') + '/'
     page = SourceLinks()
     page.feed((SITE / 'index.html').read_text())
@@ -75,7 +108,9 @@ def main():
         depiction = json.loads(depiction_path.read_text())
         guide_path = next(item['guide_path'] for item in catalog['packages'] if item['package'] == entry['Package'])
         check(entry['Depiction'].endswith('/' + guide_path) and entry['Homepage'] == entry['Depiction'], 'Unexpected guide URL')
-        check(any(view.get('action') == entry['Depiction'] for view in depiction['tabs'][0]['views']), 'Missing user guide button')
+        actions = [view['action'] for tab in depiction['tabs'] for view in tab['views'] if 'action' in view]
+        check(entry['Depiction'] in actions and support_url(catalog) in actions, 'Missing details/email button')
+        check(set(actions) <= {entry['Depiction'], support_url(catalog)}, 'Unexpected Sileo depiction action')
         check(depiction['class'] == 'DepictionTabView' and len(depiction['tabs']) == 2, 'Invalid native depiction')
         check((SITE / 'icons' / Path(urlsplit(entry['Icon']).path).name).is_file(), 'Missing icon')
     expected = {(item['package'], item['version'], 'iphoneos-arm64') for item in catalog['packages']}
@@ -89,7 +124,7 @@ def main():
                   f'Old Sileo download missing or changed: {name}')
         guide = SITE / item['guide_path']
         check(guide.is_file(), 'Missing package guide')
-        check(all(escape(step) in guide.read_text() for step in item['steps']), 'Missing usage instructions')
+        check(all(escape(feature) in guide.read_text() for feature in item['features']), 'Missing main features')
     release = parse_control((SITE / 'Release').read_text())
     check(release['Architectures'] == 'iphoneos-arm64', 'Wrong Release architecture')
     check('Components' in release and release['Components'].strip() == 'main', 'Sileo 2.5.1 requires Components in Release')
@@ -104,3 +139,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
