@@ -5,12 +5,12 @@ import bz2
 import datetime
 import gzip
 import hashlib
-import html
 import json
 import lzma
 from pathlib import Path
 import subprocess
 from urllib.parse import urlsplit
+from web_pages import write_guide, write_web, x_profile_url
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT
@@ -41,30 +41,6 @@ def support_url(catalog):
     if email != 'hongocsen@icloud.com':
         raise ValueError('Only the approved support email may be published')
     return 'mailto:' + email
-
-
-def write_guide(entry, support, source_url):
-    esc = html.escape
-    title = esc(entry['name'])
-    version = esc(entry['version'].replace('~beta', ' beta '))
-    features = ''.join(f'<li>{esc(feature)}</li>' for feature in entry['features'])
-    device = esc(entry.get('device', 'iPhone 7 Plus'))
-    system = esc(entry.get('system', 'iOS 15.8.8'))
-    environment = esc(entry.get('environment', 'Dopamine rootless'))
-    guide = f'''<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark"><title>{title} · Chi tiết</title>
-<link rel="stylesheet" href="guide.css"></head><body><main>
-<nav><a href="../">Nguồn Sileo Sentechtipsvn</a></nav>
-<header><img src="../icons/{esc(entry['icon'])}" width="56" height="56" alt="">
-<h1>{title}</h1><p class="version">Phiên bản {version}</p></header>
-<section><h2>Giới thiệu</h2><p>{esc(entry['summary'])}</p></section>
-<section><h2>Chức năng chính</h2><ul>{features}</ul></section>
-<section><h2>iOS hỗ trợ</h2><p>{system}</p><p>{device} · {environment}</p></section>
-<div class="install"><a class="primary" href="sileo://source/{esc(source_url)}">Thêm nguồn vào Sileo</a><p>Cài đặt và cập nhật gói trong Sileo sau khi thêm nguồn.</p></div>
-<footer>© Sentechtipsvn · <a href="{esc(support)}">Liên hệ qua email</a></footer>
-</main></body></html>'''
-    (SITE / entry['guide_path']).write_text(guide + '\n')
 
 
 def main():
@@ -115,7 +91,7 @@ def main():
         fields['Homepage'] = base + e['guide_path']
         fields['Icon'] = base + 'icons/' + e['icon']
         guide = base + e['guide_path']
-        write_guide(e, support_url(catalog), source_url)
+        write_guide(e, x_profile_url(catalog), source_url)
         fields['Depiction'] = guide
         fields['SileoDepiction'] = base + 'depictions/' + e['slug'] + '.json'
         paragraphs.append('\n'.join(f'{k}: {v}' for k, v in fields.items()))
@@ -162,18 +138,6 @@ def main():
     print(f'Built {len(public)} packages for {base}')
 
 
-def write_web(catalog, public, source_url):
-    (SITE / 'packages.json').write_text(json.dumps({'name': catalog['name'], 'source': source_url, 'packages': public}, ensure_ascii=False, indent=2) + '\n')
-    esc = html.escape
-    cards = ''
-    for e in public:
-        version = e['version'].replace('~beta', ' · beta ')
-        cards += f'''<article class="card"><div class="card-top"><h2><a href="{esc(e['guide_path'])}">{esc(e['name'])}</a></h2><a class="details" href="{esc(e['guide_path'])}" aria-label="Chi tiết {esc(e['name'])}">Chi tiết</a></div><span class="version">{esc(version)}</span><p class="summary">{esc(e['summary'])}</p></article>'''
-    (SITE / 'index.html').write_text(f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Sentechtipsvn Tweak</title><link rel="icon" href="CydiaIcon.png"><style>
-:root{{--bg:#f2f7f4;--panel:#ffffffd9;--text:#16372c;--muted:#587268;--border:#146e491a;--green:#168a61;--blue:#007aff}}@media(prefers-color-scheme:dark){{:root{{--bg:#0b1712;--panel:#15271ff0;--text:#edf8f1;--muted:#a7bfb2;--border:#aadfc924;--green:#73dfaf;--blue:#0a84ff}}}}*{{box-sizing:border-box}}body{{margin:0;background:radial-gradient(ellipse at top right,#29956b16,transparent 65%),var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}}main{{max-width:720px;margin:auto;padding:32px 20px}}.brand{{display:flex;align-items:center;gap:12px}}.brand img{{width:42px;height:42px;border-radius:12px;flex:none}}.brand-copy{{min-width:0}}.brand-name{{margin:0;font-size:14px;font-weight:700;letter-spacing:.035em}}h1{{margin:3px 0 0;font-size:16px;line-height:1.45;font-weight:400;letter-spacing:0;color:var(--muted)}}.lead{{margin:18px 0 0;color:var(--muted);font-size:14px;max-width:580px}}.actions{{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}}a{{color:var(--green);text-decoration:none}}a:hover{{text-decoration:underline}}.primary,button{{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--border);border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}}.primary{{background:#168a61;color:white}}button{{background:var(--panel);color:var(--text)}}.address{{display:block;overflow-wrap:anywhere;font-size:12px;line-height:1.6;color:var(--muted)}}#copied{{color:var(--green);font-size:12px;margin-top:6px}}#copied:empty{{display:none}}.grid{{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}}.card{{min-width:0;padding:13px 16px 14px;background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:0 2px 10px #103d2603}}.card-top{{display:flex;align-items:center;justify-content:space-between;gap:12px}}h2{{min-width:0;margin:0;font-size:17px;line-height:1.3;font-weight:650;letter-spacing:-.015em;overflow-wrap:anywhere}}.details{{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:36px;padding:7px 13px;border:1px solid var(--blue);border-radius:11px;background:var(--blue);color:white;font-size:13px;line-height:20px;font-weight:600;white-space:nowrap}}.details:hover{{text-decoration:none;filter:brightness(.94)}}.details:focus-visible,button:focus-visible,.primary:focus-visible{{outline:3px solid #66b0ff;outline-offset:3px}}.version{{display:block;margin-top:0;color:var(--muted);font-size:12px;line-height:1.5}}.summary{{margin:7px 0 0;font-size:14px;line-height:1.5;color:var(--text)}}.note{{margin:20px 0 0;color:var(--muted);font-size:12px;line-height:1.6}}footer{{margin-top:24px;color:var(--muted);font-size:12px}}@media(max-width:540px){{main{{padding:24px 16px 28px}}}}@media(max-width:350px){{.brand-name{{font-size:12px}}.brand{{gap:10px}}.primary,button{{padding-inline:13px}}}}
-</style></head><body><main><header><div class="brand"><img src="CydiaIcon.png" alt="" width="42" height="42"><div class="brand-copy"><p class="brand-name">SENTECHTIPSVN / TWEAKS</p><h1>Chiến hữu cũ. Tiện ích mới.</h1></div></div><p class="lead">Kho tiện ích cho iPhone đã jailbreak rootless. Xem phiên bản iOS hỗ trợ trong từng gói.</p><div class="actions"><a class="primary" href="sileo://source/{esc(source_url)}">Thêm vào Sileo</a><button id="copy" type="button">Sao chép nguồn</button></div><code class="address" id="source">{esc(source_url)}</code><div id="copied" role="status"></div></header><section class="grid" aria-label="Danh sách tweak">{cards}</section><p class="note">Chọn Chi tiết để xem giới thiệu, chức năng chính và iOS hỗ trợ. Cài đặt và cập nhật qua Sileo.</p><footer>© Sentechtipsvn · <a href="{esc(support_url(catalog))}">Liên hệ qua email</a> · {len(public)} gói</footer></main><script>
-document.getElementById('copy').addEventListener('click',async()=>{{const s=document.getElementById('source').textContent;try{{await navigator.clipboard.writeText(s);document.getElementById('copied').textContent='Đã sao chép nguồn. Mở Sileo → Nguồn → Thêm nguồn.';}}catch{{document.getElementById('copied').textContent='Nhấn giữ địa chỉ nguồn phía trên để sao chép.';}}}});
-</script></body></html>''')
 
 
 if __name__ == '__main__':

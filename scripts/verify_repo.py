@@ -11,6 +11,7 @@ from pathlib import Path
 import subprocess
 from urllib.parse import urlsplit
 from build_repo import ROOT, SITE, parse_control, support_url
+from web_pages import x_profile_url
 
 
 def check(ok, message):
@@ -56,19 +57,26 @@ class PublicPage(HTMLParser):
 def verify_public_pages(catalog):
     canonical = catalog['canonical_url'].rstrip('/') + '/'
     support = support_url(catalog)
+    profile = x_profile_url(catalog)
     add_source = 'sileo://source/' + canonical
     guides = {item['guide_path'] for item in catalog['packages']}
     for relative in ['index.html', *guides]:
         content = (SITE / relative).read_text()
         page = PublicPage()
         page.feed(content)
-        allowed = {support, add_source} | (guides if relative == 'index.html' else {'../'})
+        allowed = {support, add_source, './'} | guides if relative == 'index.html' else {profile, add_source, '../'}
         check(set(page.links) <= allowed, f'Unexpected public link: {relative}')
-        check(support in page.links and add_source in page.links, f'Missing email/source link: {relative}')
+        check(add_source in page.links, f'Missing source link: {relative}')
         check('github.com' not in content and '.deb' not in content, f'Source/download reference: {relative}')
+        check('© 2026 Sentechtipsvn' in content, f'Missing copyright year: {relative}')
         if relative == 'index.html':
             check(content.count('class="details"') == len(guides), 'Missing detail buttons')
+            check(support in page.links and '>Liên hệ</a>' in content, 'Home contact must open the approved email')
+            check('Liên hệ qua email' not in content, 'Home contact label must be concise')
+            count = f'<p class="package-count">{len(guides)} gói</p></footer>'
+            check(count in content and content.count(f'{len(guides)} gói') == 1, 'Package count must appear only at the end of the footer')
         else:
+            check(profile in page.links and 'mailto:' not in content and catalog['support_email'] not in content, 'Details footer must use X instead of email')
             check(all(label in content for label in ['Giới thiệu', 'Chức năng chính', 'iOS hỗ trợ']), 'Missing detail section')
             check(content.index('iOS hỗ trợ') < content.index('Thêm nguồn vào Sileo'), 'Source button must follow details')
 
