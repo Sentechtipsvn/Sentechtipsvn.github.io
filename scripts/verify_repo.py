@@ -54,6 +54,22 @@ class PublicPage(HTMLParser):
             self.links.append(attrs.get('href', ''))
 
 
+HANDBOOK_LINKS = {
+    'https://ios.cfw.guide/faq/',
+    'https://getsileo.app/',
+    'https://support.apple.com/en-ie/guide/iphone/iph9385bb26a/27/ios/27',
+    'https://support.apple.com/en-us/118106',
+    'https://www.hlbank.com.vn/vi/about-us/news-and-updates/discontinuation-of-hlb-connect-services-on-at-risk-devices.html',
+    'https://ellekit.space/dopamine/',
+    'https://palera.in/',
+    'https://docs.palera.in/installing-palera1n/',
+    'https://ios.cfw.guide/get-started/select-iphone/',
+    'https://ios.cfw.guide/get-started/',
+    'https://support.apple.com/vi-vn/108366',
+    'https://ios.cfw.guide/installing-dopamine/',
+    'https://ios.cfw.guide/installing-dopamine-trollstore/',
+}
+
 def verify_public_pages(catalog):
     canonical = catalog['canonical_url'].rstrip('/') + '/'
     support = support_url(catalog)
@@ -64,12 +80,14 @@ def verify_public_pages(catalog):
         content = (SITE / relative).read_text()
         page = PublicPage()
         page.feed(content)
-        allowed = {support, add_source, './'} | guides if relative == 'index.html' else {profile, add_source, '../'}
+        allowed = {support, profile, add_source, './'} | guides | HANDBOOK_LINKS if relative == 'index.html' else {profile, add_source, '../'}
         check(set(page.links) <= allowed, f'Unexpected public link: {relative}')
         check(add_source in page.links, f'Missing source link: {relative}')
         check('github.com' not in content and '.deb' not in content, f'Source/download reference: {relative}')
         check('© 2026 Sentechtipsvn' in content, f'Missing copyright year: {relative}')
         if relative == 'index.html':
+            check(profile in page.links and HANDBOOK_LINKS <= set(page.links), 'Missing handbook or X links')
+            check('<details class="handbook" id="handbook">' in content and content.count('class="handbook-topic"') == 12, 'Missing handbook sections')
             check(content.count('class="details"') == len(guides), 'Missing detail buttons')
             check(support in page.links and '>Liên hệ</a>' in content, 'Home contact must open the approved email')
             check('Liên hệ qua email' not in content, 'Home contact label must be concise')

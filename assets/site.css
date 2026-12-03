@@ -176,3 +176,42 @@ button, .primary, .details { transition: transform .15s; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Repo 2.0 — compact native details. */
+.home-page .topbar { margin:0; padding:.7rem; border:1px solid var(--border); border-radius:1.2rem; background:var(--panel); }
+.home-page .brand-label { font-size:.61rem; letter-spacing:.12em; }
+.home-page .hero { padding-top:.85rem; }
+.home-page .lead { margin:0; display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
+.home-page .actions { display:block; position:relative; margin-top:.7rem; }
+.home-page .actions > .primary { position:absolute; left:0; top:0; width:calc(50% - .325rem); min-height:2.9rem; }
+.handbook { min-width:0; }
+.handbook > summary { margin-left:calc(50% + .325rem); display:flex; justify-content:center; align-items:center; min-height:2.9rem; }
+.handbook summary { list-style:none; cursor:pointer; }
+.handbook summary::-webkit-details-marker { display:none; }
+.handbook > summary::after, .handbook-topic > summary::after { content:""; width:.42rem; height:.42rem; flex:none; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); margin:0 .2rem .22rem .25rem; }
+.handbook[open] > summary::after, .handbook-topic[open] > summary::after { transform:rotate(225deg); margin-bottom:-.2rem; }
+.handbook summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.handbook-body { margin-top:.65rem; padding:.9rem; border:1px solid var(--border); border-radius:1rem; background:var(--panel); }
+.handbook-heading h2 { font-size:1.18rem; margin:0; letter-spacing:-.025em; }
+.handbook-heading p { margin:.35rem 0; color:var(--muted); }
+.handbook-heading small { display:block; color:var(--muted); font-size:.78rem; margin-bottom:.7rem; }
+.handbook-topic { border-top:1px solid var(--border); }
+.handbook-topic > summary { display:flex; min-height:3rem; align-items:center; gap:.6rem; padding:.6rem .12rem; font-size:.91rem; font-weight:650; }
+.handbook-topic > summary > span:nth-child(2) { flex:1; min-width:0; }
+.topic-number { border-radius:.55rem; background:var(--tint); color:var(--accent); padding:.27rem .42rem; font-size:.75rem; }
+.topic-body { font-size:.9rem; overflow-wrap:anywhere; padding:0 .2rem .8rem; line-height:1.65; }
+.topic-body p { margin:.6rem 0; }
+.topic-body a { color:var(--accent); text-decoration:underline; text-underline-offset:.2em; }
+.compat-list > p { border:1px solid var(--border); border-radius:.8rem; padding:.7rem; background:var(--source); }
+.compat-list > .guide-warning { border-left:3px solid var(--accent); }
+.home-page .source-address { width:100%; text-align:left; border:1px solid var(--border); cursor:pointer; min-height:2.75rem; }
+.home-page .catalog { margin-top:1.05rem; }
+.home-page .catalog > h2 { margin-bottom:.65rem; }
+.trust-note { margin-top:1rem; padding:.85rem; border:1px solid var(--border); border-radius:1rem; background:var(--source); }
+.trust-note p, .compatibility-note { font-size:.875rem; color:var(--muted); margin:.35rem 0 0!important; }
+.home-footer { margin-top:1rem; padding-top:.65rem; text-align:center; }
+.home-footer .footer-line { justify-content:center; gap:1.1rem; }
+.home-footer .footer-line > a { color:var(--accent); padding:.45rem 0; font-weight:650; }
+.home-footer .copyright,.home-footer .package-count { margin:.25rem 0 0; }
+@media(max-width:374px){.home-page .brand-label{font-size:.53rem;letter-spacing:.06em}.handbook-body{padding:.65rem}}
+@media(max-width:310px){.home-page .actions>.primary{position:static;width:100%;margin-bottom:.5rem}.handbook>summary{margin-left:0}.home-page .topbar{flex-wrap:wrap}}

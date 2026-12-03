@@ -4,12 +4,12 @@ import json
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
-ASSET_VERSION = '20261202'
+ASSET_VERSION = '20261203'
 
 
 def x_profile_url(catalog):
     url = catalog['x_profile_url']
-    if url != 'https://x.com/Sentechtipsvn1':
+    if url != 'https://x.com/Sentechtips_VN':
         raise ValueError('Only the approved X profile may be published')
     return url
 
@@ -67,6 +67,7 @@ def write_guide(entry, profile, source_url):
 <section class="panel"><h2>Chức năng chính</h2><ul class="feature-list">{features}</ul></section>
 <section class="panel compatibility"><h2>iOS hỗ trợ</h2><p class="system-title">{escape(system_title)}</p>
 {f'<p class="muted">{escape(qualification)}</p>' if qualification else ''}<p class="muted">{device} · {environment}</p></section>
+<section class="panel"><h2>Tình trạng kiểm thử</h2><p>{escape(entry["status"])}</p><p class="compatibility-note">Điều kiện khai báo không đồng nghĩa đã kiểm thử trên mọi thiết bị.</p></section>
 </div>
 <div class="install"><a class="primary" href="sileo://source/{escape(source_url)}">Thêm nguồn vào Sileo</a><p>Cài đặt và cập nhật trong Sileo.</p></div>
 <footer class="site-footer detail-footer"><a class="x-profile" href="{escape(profile)}" rel="noopener noreferrer" aria-label="Sentechtipsvn trên X">{icon('x')}<span>Theo dõi trên X</span></a><span>© 2026 Sentechtipsvn</span></footer>
@@ -95,14 +96,15 @@ def write_web(catalog, public, source_url):
     page = page_head('Sentechtipsvn · Tweak cho iPhone') + f'''
 <body><main class="shell home-page">
 <header>
-<div class="topbar"><a class="brand" href="./" aria-label="Sentechtipsvn — Trang chủ"><img src="CydiaIcon.png" alt="" width="42" height="42"><span><strong>Sentechtipsvn</strong><span class="brand-label">TWEAKS</span></span></a>{theme_control()}</div>
-<div class="hero"><h1>Chiến hữu cũ.<br><span>Tiện ích mới.</span></h1><p class="lead">Tiện ích dành cho iPhone jailbreak rootless.</p>
-<div class="actions"><a class="primary" href="sileo://source/{escape(source_url)}">Thêm vào Sileo</a><button class="secondary" id="copy" type="button"><span>Sao chép nguồn</span>{icon('copy')}</button></div>
-<div class="source-address">{icon('link')}<code id="source">{escape(source_url)}</code></div>
+<div class="topbar"><a class="brand" href="./" aria-label="Sentechtipsvn — Trang chủ"><img src="CydiaIcon.png" alt="" width="42" height="42"><span><strong>Sentechtipsvn</strong><span class="brand-label">iOS TWEAKS · REPOSITORY</span></span></a>{theme_control()}</div>
+<div class="hero"><p class="lead">Tiện ích dành cho iPhone jailbreak. <span class="badge">Rootless</span></p>
+<div class="actions"><a class="primary" href="sileo://source/{escape(source_url)}">Thêm vào Sileo</a><details class="handbook" id="handbook"><summary class="secondary">Bạn nên biết</summary>{(SITE / 'assets/jailbreak-handbook.html').read_text().rstrip()}</details></div>
+<button type="button" id="copy" class="source-address" aria-label="Sao chép địa chỉ nguồn">{icon('link')}<code id="source">{escape(source_url)}</code></button>
 <p id="copied" class="copy-status" role="status" aria-live="polite"></p></div>
 </header>
 <section class="catalog" aria-labelledby="catalog-title"><h2 id="catalog-title">Khám phá tiện ích</h2><div class="grid">{''.join(cards)}</div></section>
-<footer class="site-footer home-footer"><div class="footer-line"><span>© 2026 Sentechtipsvn</span><a href="mailto:{escape(catalog['support_email'])}">Liên hệ</a></div><p class="package-count">{len(public)} gói</p></footer>
+<aside class="trust-note"><strong>Minh bạch trước khi cài đặt</strong><p>Kiểm tra phiên bản, môi trường rootless và tình trạng kiểm thử trong từng tiện ích. Cài đặt qua Sileo.</p></aside>
+<footer class="site-footer home-footer"><div class="footer-line"><a href="{escape(x_profile_url(catalog))}" rel="noopener noreferrer">X · @Sentechtips_VN ↗</a><a href="mailto:{escape(catalog['support_email'])}">Liên hệ</a></div><p class="copyright">© 2026 Sentechtipsvn</p><p class="package-count">{len(public)} gói</p></footer>
 </main></body></html>
 '''
     (SITE / 'index.html').write_text(page)
