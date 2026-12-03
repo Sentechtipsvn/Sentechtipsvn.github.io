@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
-ASSET_VERSION = '20261203'
+ASSET_VERSION = '20261203-motion21'
 
 
 def x_profile_url(catalog):
@@ -96,10 +96,10 @@ def write_web(catalog, public, source_url):
     page = page_head('Sentechtipsvn · Tweak cho iPhone') + f'''
 <body><main class="shell home-page">
 <header>
-<div class="topbar"><a class="brand" href="./" aria-label="Sentechtipsvn — Trang chủ"><img src="CydiaIcon.png" alt="" width="42" height="42"><span><strong>Sentechtipsvn</strong><span class="brand-label">iOS TWEAKS · REPOSITORY</span></span></a>{theme_control()}</div>
+<div class="topbar"><a class="brand" href="./" aria-label="Sentechtipsvn — Trang chủ"><span class="brand-logo"><img src="CydiaIcon.png" alt="" width="42" height="42"></span><span><strong>Sentechtipsvn</strong><span class="brand-label">iOS TWEAKS · REPOSITORY</span></span></a>{theme_control()}</div>
 <div class="hero"><p class="lead">Tiện ích dành cho iPhone jailbreak. <span class="badge">Rootless</span></p>
 <div class="actions"><a class="primary" href="sileo://source/{escape(source_url)}">Thêm vào Sileo</a><details class="handbook" id="handbook"><summary class="secondary">Bạn nên biết</summary>{(SITE / 'assets/jailbreak-handbook.html').read_text().rstrip()}</details></div>
-<button type="button" id="copy" class="source-address" aria-label="Sao chép địa chỉ nguồn">{icon('link')}<code id="source">{escape(source_url)}</code></button>
+<button type="button" id="copy" class="source-address" aria-label="Sao chép địa chỉ nguồn"><span class="copy-symbol" aria-hidden="true">{icon('link')}{icon('check')}</span><code id="source">{escape(source_url)}</code></button>
 <p id="copied" class="copy-status" role="status" aria-live="polite"></p></div>
 </header>
 <section class="catalog" aria-labelledby="catalog-title"><h2 id="catalog-title">Khám phá tiện ích</h2><div class="grid">{''.join(cards)}</div></section>
