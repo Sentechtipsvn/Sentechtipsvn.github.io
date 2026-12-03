@@ -86,14 +86,15 @@
     {
       "slug": "senlyrics",
       "name": "SenLyrics Studio",
-      "version": "0.5.0~beta1",
-      "file": "SenLyrics-0.5.0-beta1-iphoneos-arm64.deb",
+      "version": "0.5.0~beta2",
+      "file": "SenLyrics-0.5.0-beta2-iphoneos-arm64.deb",
       "package": "com.sentechtipsvn.senlyrics",
       "icon": "senlyrics.png",
       "summary": "Bấm beat để đồng bộ lời theo dòng hoặc từng từ, nghe lại và xuất LRC trên iPhone.",
       "features": [
-        "Nhập MP3 và tệp lời, phát nhạc, bấm beat rồi nghe lại.",
-        "Xem và chỉnh mốc thời gian, xuất LRC theo dòng hoặc từng từ.",
+        "Nhập tệp âm thanh và lời qua Chia sẻ hoặc từ Tệp. Biên tập bản gốc hoặc tạo bản MP3 ngay trên máy.",
+        "Lưu nhạc cùng bài, đồng bộ theo dòng hoặc từ và nghe lại với thanh điều khiển ở chân màn hình.",
+        "Xuất LRC hoặc Enhanced LRC cùng tên bài. Chia sẻ riêng bản nhạc đang dùng từ menu tác vụ.",
         "Hai tab Nhạc và Cài đặt hỗ trợ chữ lớn, sáng/tối và 10 ngôn ngữ."
       ],
       "firmware": [
@@ -103,16 +104,16 @@
       "device": "iPhone · gói iphoneos-arm64",
       "environment": "Jailbreak rootless",
       "install": "Sau khi cài, mở SenLyrics Studio từ Màn hình chính.",
-      "status": "Đã chạy trọn luồng nhập MP3/TXT, phát, canh dòng và từ, mở lại nháp, xuất và đối chiếu tệp LRC trên iPhone 16 Pro mô phỏng (iOS 18.5). Đã thử hai tab trên iPhone SE thế hệ 3 mô phỏng. Bản beta đang chờ kiểm thử trên iPhone 7 Plus (iOS 15.8.8) và iPhone 11 (iOS 18.6.2), kể cả nhận trực tiếp qua bảng chia sẻ.",
+      "status": "Đã kiểm tra nhập nhạc, chọn giữ WAV hoặc chuyển sang MP3, mở lại bản nháp và xuất LRC trên iPhone giả lập. Cần kiểm thử trên iPhone rootless thật khi nhận tệp qua bảng Chia sẻ.",
       "changelog": [
-        "Các nút trong Nhạc và Cài đặt tự sắp xếp theo bề rộng màn hình và cỡ chữ hệ thống.",
-        "Giao diện và thông báo hỗ trợ 10 ngôn ngữ. Lời bài hát, tên tệp và nội dung LRC được giữ nguyên.",
-        "Xem trước khi nhập. Chọn gắn vào nháp, tạo dự án mới hoặc hủy. Khi tạo mới từ nháp có nội dung, ứng dụng lưu nháp cũ vào thư viện."
+        "Bản sao âm thanh được lưu cùng dự án. Khi lỗi đọc nguồn hoặc ghi đích, ứng dụng giữ nội dung đang biên tập.",
+        "Nhận diện định dạng, cho phép giữ nguyên bản gốc hoặc chuyển sang MP3 ngoại tuyến.",
+        "Khôi phục logo hai lá và nút Pro gọn. Cố định điều khiển Nghe lại ở đáy. Khi có mốc từ, màu chữ chuyển theo thời gian phát."
       ],
       "steps": [
-        "Trong tab Nhạc, nhấn dấu +, chọn tệp rồi xác nhận ở màn xem trước. Nếu SenLyrics chưa xuất hiện trong bảng chia sẻ, lưu đầu vào vào Tệp rồi chọn lại từ dấu +.",
+        "Dùng dấu + hoặc Chia sẻ với SenLyrics. Với âm thanh khác MP3, chọn Dùng bản gốc hoặc Chuyển sang MP3. Nếu ứng dụng nguồn không chuyển được tệp, lưu vào Tệp rồi chọn lại.",
         "Chọn Từng dòng hoặc Từng từ, nhấn Phát rồi nhấn Đồng bộ theo nhạc ở mỗi mốc. Chạm giữ dòng hoặc từ để sửa mốc.",
-        "Nhấn Nghe lại để kiểm tra lời chạy theo nhạc. Nhấn Xuất tệp để lưu hoặc chia sẻ LRC.",
+        "Nhấn Nghe lại để kiểm mốc. Xuất tệp để chia sẻ LRC, dùng Tác vụ khác → Chia sẻ bản nhạc để lấy nhạc. Đặt hai tệp cùng tên trong cùng thư mục của trình phát hỗ trợ LRC.",
         "Vào Cài đặt để đổi giao diện, lưu dự án, nhập bản sao JSON hoặc chọn Khôi phục nháp 0.3.x."
       ],
       "guide_path": "guides/senlyrics.html",
@@ -121,7 +122,8 @@
         "SenLyrics-0.3.5-iphoneos-arm64.deb": "632dbbca510328194d877be8941c0e1d0039740feee951d05fdd6b82d96c4914",
         "SenLyrics-0.3.6-iphoneos-arm64.deb": "3bf5c267d7a68c8d460404cd8ba4443cbc4b1b843c2d34efe2a2982922f0ad3a",
         "SenLyrics-0.3.7-iphoneos-arm64.deb": "90a5138a54bb61881c2e94d02c03f27d2fa433e40ed961b015dadbbe59d29939",
-        "SenLyrics-0.4.0-iphoneos-arm64.deb": "0b72793faffd2e395aff1da63edc9ea3d22c6978fd8eede945ae59cef4294b15"
+        "SenLyrics-0.4.0-iphoneos-arm64.deb": "0b72793faffd2e395aff1da63edc9ea3d22c6978fd8eede945ae59cef4294b15",
+        "SenLyrics-0.5.0-beta1-iphoneos-arm64.deb": "bd1041bd38d2c1d4a77be3b0f3558a6e52fa628f75c8e834c3d13a2a2ad6dd25"
       },
       "card_summary": "Đồng bộ lời nhạc · Xuất LRC"
     },
