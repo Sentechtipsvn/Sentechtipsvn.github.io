@@ -34,13 +34,49 @@ def theme_control():
 </div>'''
 
 
-def page_head(title, prefix=''):
+SOCIAL_IMAGE_PATH = 'assets/social-preview-20261203.jpg'
+SOCIAL_IMAGE_ALT = 'Logo S sừng Kim Ngưu màu xanh Forest, Sentechtipsvn — Tweak cho iPhone jailbreak.'
+HOME_DESCRIPTION = 'Khám phá tweak, giao diện và tiện ích dành cho iPhone jailbreak rootless. Cài đặt qua Sileo, tra cứu tương thích và cẩm nang bảo mật.'
+
+
+def social_metadata(title, description, source_url, relative=''):
+    base = source_url.rstrip('/') + '/'
+    url = base + relative
+    image = base + SOCIAL_IMAGE_PATH
+    pairs = [
+        ('name', 'description', description),
+        ('property', 'og:type', 'website'),
+        ('property', 'og:locale', 'vi_VN'),
+        ('property', 'og:site_name', 'Sentechtipsvn'),
+        ('property', 'og:title', title),
+        ('property', 'og:description', description),
+        ('property', 'og:url', url),
+        ('property', 'og:image', image),
+        ('property', 'og:image:secure_url', image),
+        ('property', 'og:image:type', 'image/jpeg'),
+        ('property', 'og:image:width', '1200'),
+        ('property', 'og:image:height', '630'),
+        ('property', 'og:image:alt', SOCIAL_IMAGE_ALT),
+        ('name', 'twitter:card', 'summary_large_image'),
+        ('name', 'twitter:site', '@Sentechtips_VN'),
+        ('name', 'twitter:title', title),
+        ('name', 'twitter:description', description),
+        ('name', 'twitter:image', image),
+        ('name', 'twitter:image:alt', SOCIAL_IMAGE_ALT),
+    ]
+    return '\n'.join([f'<link rel="canonical" href="{escape(url)}">'] + [
+        f'<meta {kind}="{key}" content="{escape(value)}">' for kind, key, value in pairs
+    ])
+
+
+def page_head(title, prefix='', *, source_url, description, relative=''):
     return f'''<!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f1f8f4">
 <title>{escape(title)}</title>
+{social_metadata(title, description, source_url, relative)}
 <link rel="icon" href="{prefix}CydiaIcon.png">
 <script>try{{var t=localStorage.getItem('sen-repo-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 <link rel="stylesheet" href="{prefix}assets/site.css?v={ASSET_VERSION}">
@@ -57,7 +93,7 @@ def write_guide(entry, profile, source_url):
     features = ''.join(f'<li>{icon("check")}<span>{escape(feature)}</span></li>' for feature in entry['features'])
     device = escape(entry.get('device', 'iPhone 7 Plus'))
     environment = escape(entry.get('environment', 'Dopamine rootless · arm64'))
-    guide = page_head(entry['name'] + ' · Chi tiết', '../') + f'''
+    guide = page_head(entry['name'] + ' · Chi tiết', '../', source_url=source_url, description=entry['summary'], relative=entry['guide_path']) + f'''
 <body><main class="shell detail-page">
 <nav class="topbar detail-nav" aria-label="Điều hướng"><a class="back" href="../">{icon('back')}<span>Tất cả tiện ích</span></a>{theme_control()}</nav>
 <header class="package-header"><img class="package-icon" src="../icons/{escape(entry['icon'])}" alt="" width="84" height="84">
@@ -93,7 +129,7 @@ def write_web(catalog, public, source_url):
 <div class="metadata"><span class="version">{escape(version)}</span><span class="badge" title="{escape(system)}">{escape(ios_badge)}</span></div>
 <p class="summary">{escape(entry.get('card_summary', entry['summary']))}</p></div>
 <a class="details" href="{escape(entry['guide_path'])}" aria-label="Chi tiết {escape(entry['name'])}">Chi tiết</a></article>''')
-    page = page_head('Sentechtipsvn · Tweak cho iPhone') + f'''
+    page = page_head('Sentechtipsvn · Tweak cho iPhone', source_url=source_url, description=HOME_DESCRIPTION) + f'''
 <body><main class="shell home-page">
 <header>
 <div class="topbar"><a class="brand" href="./" aria-label="Sentechtipsvn — Trang chủ"><span class="brand-logo"><img src="CydiaIcon.png" alt="" width="42" height="42"></span><span><strong>Sentechtipsvn</strong><span class="brand-label">iOS TWEAKS · REPOSITORY</span></span></a>{theme_control()}</div>

@@ -11,7 +11,7 @@ from pathlib import Path
 import subprocess
 from urllib.parse import urlsplit
 from build_repo import ROOT, SITE, parse_control, support_url
-from web_pages import x_profile_url
+from web_pages import HOME_DESCRIPTION, SOCIAL_IMAGE_PATH, social_metadata, x_profile_url
 
 
 def check(ok, message):
@@ -75,9 +75,18 @@ def verify_public_pages(catalog):
     support = support_url(catalog)
     profile = x_profile_url(catalog)
     add_source = 'sileo://source/' + canonical
-    guides = {item['guide_path'] for item in catalog['packages']}
+    entries = {item['guide_path']: item for item in catalog['packages']}
+    guides = set(entries)
+    image = (SITE / SOCIAL_IMAGE_PATH).read_bytes()
+    check(image.startswith(b'\xff\xd8') and image.endswith(b'\xff\xd9'), 'Invalid social preview JPEG')
+    check(0 < len(image) < 500_000, 'Social preview JPEG exceeds size budget')
     for relative in ['index.html', *guides]:
         content = (SITE / relative).read_text()
+        title = 'Sentechtipsvn · Tweak cho iPhone' if relative == 'index.html' else entries[relative]['name'] + ' · Chi tiết'
+        description = HOME_DESCRIPTION if relative == 'index.html' else entries[relative]['summary']
+        expected = social_metadata(title, description, canonical, '' if relative == 'index.html' else relative)
+        head = content.split('</head>', 1)[0]
+        check(expected in head and head.count('property="og:image"') == 1 and head.count('name="twitter:card"') == 1, f'Invalid social metadata: {relative}')
         page = PublicPage()
         page.feed(content)
         allowed = {support, profile, add_source, './'} | guides | HANDBOOK_LINKS if relative == 'index.html' else {profile, add_source, '../'}
