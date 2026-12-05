@@ -1,7 +1,7 @@
 {
   "class": "DepictionTabView",
   "minVersion": "0.4",
-  "tintColor": "#168A61",
+  "tintColor": "#808784",
   "tabs": [
     {
       "class": "DepictionStackView",
@@ -12,62 +12,19 @@
           "title": "SenLyrics Studio"
         },
         {
-          "class": "DepictionMarkdownView",
-          "markdown": "Bấm beat để đồng bộ lời theo dòng hoặc từng từ, nghe lại và xuất LRC trên iPhone.\n\n- Nhập tệp âm thanh và lời qua Chia sẻ hoặc từ Tệp. Biên tập bản gốc hoặc tạo bản MP3 ngay trên máy.\n- Lưu nhạc cùng bài, đồng bộ theo dòng hoặc từ và nghe lại với thanh điều khiển ở chân màn hình.\n- Xuất LRC hoặc Enhanced LRC cùng tên bài. Chia sẻ riêng bản nhạc đang dùng từ menu tác vụ.\n- Hai tab Nhạc và Cài đặt hỗ trợ chữ lớn, sáng/tối và 10 ngôn ngữ."
-        },
-        {
           "class": "DepictionTableTextView",
-          "title": "Phiên bản",
-          "text": "0.5.0~beta2"
-        },
-        {
-          "class": "DepictionTableTextView",
-          "title": "Thiết bị",
-          "text": "iPhone · gói iphoneos-arm64"
-        },
-        {
-          "class": "DepictionTableTextView",
-          "title": "Hệ điều hành",
-          "text": "iOS 15.0 trở lên theo khai báo của gói"
-        },
-        {
-          "class": "DepictionTableTextView",
-          "title": "Môi trường",
-          "text": "Jailbreak rootless"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "Tình trạng kiểm thử"
+          "title": "Trạng thái",
+          "text": "Sắp ra mắt"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Đã kiểm tra nhập nhạc, chọn giữ WAV hoặc chuyển sang MP3, mở lại bản nháp và xuất LRC trên iPhone giả lập. Cần kiểm thử trên iPhone rootless thật khi nhận tệp qua bảng Chia sẻ.\n\nSau khi cài, mở SenLyrics Studio từ Màn hình chính."
+          "markdown": "SenLyrics Studio đang được hoàn thiện. Tạm ngừng phát hành và tải xuống cho đến khi có thông báo chính thức."
         },
         {
           "class": "DepictionTableButtonView",
-          "title": "Chi tiết",
+          "title": "Giới thiệu",
           "action": "https://sentechtipsvn.github.io/guides/senlyrics.html",
           "openExternal": 1
-        },
-        {
-          "class": "DepictionTableButtonView",
-          "title": "Liên hệ qua email",
-          "action": "mailto:hongocsen@icloud.com",
-          "openExternal": 1
-        }
-      ]
-    },
-    {
-      "class": "DepictionStackView",
-      "tabname": "Thay đổi",
-      "views": [
-        {
-          "class": "DepictionHeaderView",
-          "title": "0.5.0~beta2"
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Bản sao âm thanh được lưu cùng dự án. Khi lỗi đọc nguồn hoặc ghi đích, ứng dụng giữ nội dung đang biên tập.\n- Nhận diện định dạng, cho phép giữ nguyên bản gốc hoặc chuyển sang MP3 ngoại tuyến.\n- Khôi phục logo hai lá và nút Pro gọn. Cố định điều khiển Nghe lại ở đáy. Khi có mốc từ, màu chữ chuyển theo thời gian phát."
         }
       ]
     }

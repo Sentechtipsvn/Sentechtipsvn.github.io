@@ -19,39 +19,6 @@ Icon: https://sentechtipsvn.github.io/icons/iparanger-vn.png
 Depiction: https://sentechtipsvn.github.io/guides/iparanger-vn.html
 SileoDepiction: https://sentechtipsvn.github.io/depictions/iparanger-vn.json
 
-Package: com.sentechtipsvn.senlyrics
-Version: 0.5.0~beta2
-Architecture: iphoneos-arm64
-Maintainer: Sentechtipsvn
-Depends: firmware (>= 15.0), uikittools
-Filename: ./debs/SenLyrics-0.5.0-beta2-iphoneos-arm64.deb
-Size: 503332
-MD5sum: f807fc772be74fce82765cbb4b35e107
-SHA1: 5e32e4ad072eafe7561902ef5b10a93bac42f085
-SHA256: 5d299ebd1db3e85099ca750d8db729f3db8bbeffd66665771a136dfaa1b2abdc
-Section: Multimedia
-Description: Đồng bộ lời nhạc theo từng dòng và từng từ, xuất LRC.
- SenLyrics Studio là công cụ biên tập lời nhạc trên iPhone dành cho
- người làm karaoke, video lời nhạc và nội dung âm nhạc.
- .
- Tính năng chính:
-  - Nhập nhạc, nhập hoặc chỉnh sửa lời bài hát.
-  - Đồng bộ từng dòng hoặc từng từ theo thời gian phát nhạc.
-  - Nghe lại, xem lời chạy theo nhạc và chỉnh mốc thủ công.
-  - Xuất LRC và LRC từng từ; xử lý cục bộ, không cần Internet.
-  - Giao diện tiếng Việt, hỗ trợ chế độ sáng và tối.
- .
- Phiên bản này dành cho iOS 15 trở lên đã jailbreak rootless.
- Các tính năng hiện có miễn phí; phiên bản Pro đang phát triển.
- .
- © Sentechtipsvn.
-Author: Sentechtipsvn
-Name: SenLyrics Studio
-Homepage: https://sentechtipsvn.github.io/guides/senlyrics.html
-Icon: https://sentechtipsvn.github.io/icons/senlyrics.png
-Depiction: https://sentechtipsvn.github.io/guides/senlyrics.html
-SileoDepiction: https://sentechtipsvn.github.io/depictions/senlyrics.json
-
 Package: vn.sentechtips.quickcontrol
 Version: 0.2.0~beta7
 Architecture: iphoneos-arm64

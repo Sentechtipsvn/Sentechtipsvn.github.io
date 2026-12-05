@@ -84,6 +84,44 @@
       "card_summary": "Khay tiện ích · Điều khiển nhanh"
     },
     {
+      "slug": "iparanger-vn",
+      "name": "IPARanger VN",
+      "version": "2.8.2+vn0.4.3-1",
+      "file": "IPARanger-VN-2.8.2-vn0.4.3-1-iphoneos-arm64.deb",
+      "package": "com.sentechtipsvn.iparanger",
+      "icon": "iparanger-vn.png",
+      "guide_path": "guides/iparanger-vn.html",
+      "summary": "Tìm ứng dụng theo vùng Apple ID, chọn phiên bản và quản lý thư viện IPA ngay trên iPhone.",
+      "features": [
+        "Giao diện tiếng Việt và tiếng Anh.",
+        "Tìm, chọn phiên bản, tải bằng Apple ID có quyền và xuất tệp từ thư viện.",
+        "Quản lý IPA tải về và IPA đã giải mã mà người dùng nhập vào."
+      ],
+      "firmware": [
+        "firmware (>= 15.0)"
+      ],
+      "system": "iOS 15.0 trở lên theo yêu cầu của gói",
+      "device": "Mục tiêu kiểm thử: iPhone 7 Plus · iOS 15.8.8",
+      "environment": "Jailbreak rootless · arm64",
+      "install": "Sau khi cài, mở IPARanger VN từ Màn hình chính.",
+      "status": "Bản 0.4.3 đã có phản hồi trên iPhone 7 Plus với mã cũ. Bản đóng gói -1 mang mã Sentechtipsvn đang chờ kiểm tra đăng nhập, thư viện và tải IPA sau khi cài trên thiết bị.",
+      "changelog": [
+        "Đổi mã gói Sileo, Bundle ID và mã nhận diện trong chữ ký sang com.sentechtipsvn.iparanger.",
+        "Cài ứng dụng vào thư mục riêng IPARangerVN.app. Tiếp tục sử dụng vị trí thư viện IPA của bản VN trước.",
+        "Giữ nền chức năng 0.4.3. Bản Việt hóa dựa trên IPARanger của 0xkuj và ipatool của Majd Alfhaily."
+      ],
+      "steps": [
+        "Trước khi gỡ bản cũ, xuất các IPA cần giữ sang Tệp.",
+        "Gỡ IPARanger VN mang mã cũ, làm mới nguồn Sentechtipsvn trong Sileo rồi tìm và cài IPARanger VN. Kiểm tra mã gói com.sentechtipsvn.iparanger.",
+        "Mở ứng dụng, kiểm tra thư viện, vùng cửa hàng và ngôn ngữ. Đăng nhập lại nếu được yêu cầu, rồi thử tải một ứng dụng bằng Apple ID của mình."
+      ],
+      "card_summary": "Tìm phiên bản · Quản lý IPA"
+    }
+  ],
+  "support_email": "hongocsen@icloud.com",
+  "x_profile_url": "https://x.com/Sentechtips_VN",
+  "coming_soon": [
+    {
       "slug": "senlyrics",
       "name": "SenLyrics Studio",
       "version": "0.5.0~beta2",
@@ -125,43 +163,9 @@
         "SenLyrics-0.4.0-iphoneos-arm64.deb": "0b72793faffd2e395aff1da63edc9ea3d22c6978fd8eede945ae59cef4294b15",
         "SenLyrics-0.5.0-beta1-iphoneos-arm64.deb": "bd1041bd38d2c1d4a77be3b0f3558a6e52fa628f75c8e834c3d13a2a2ad6dd25"
       },
-      "card_summary": "Đồng bộ lời nhạc · Xuất LRC"
-    },
-    {
-      "slug": "iparanger-vn",
-      "name": "IPARanger VN",
-      "version": "2.8.2+vn0.4.3-1",
-      "file": "IPARanger-VN-2.8.2-vn0.4.3-1-iphoneos-arm64.deb",
-      "package": "com.sentechtipsvn.iparanger",
-      "icon": "iparanger-vn.png",
-      "guide_path": "guides/iparanger-vn.html",
-      "summary": "Tìm ứng dụng theo vùng Apple ID, chọn phiên bản và quản lý thư viện IPA ngay trên iPhone.",
-      "features": [
-        "Giao diện tiếng Việt và tiếng Anh.",
-        "Tìm, chọn phiên bản, tải bằng Apple ID có quyền và xuất tệp từ thư viện.",
-        "Quản lý IPA tải về và IPA đã giải mã mà người dùng nhập vào."
-      ],
-      "firmware": [
-        "firmware (>= 15.0)"
-      ],
-      "system": "iOS 15.0 trở lên theo yêu cầu của gói",
-      "device": "Mục tiêu kiểm thử: iPhone 7 Plus · iOS 15.8.8",
-      "environment": "Jailbreak rootless · arm64",
-      "install": "Sau khi cài, mở IPARanger VN từ Màn hình chính.",
-      "status": "Bản 0.4.3 đã có phản hồi trên iPhone 7 Plus với mã cũ. Bản đóng gói -1 mang mã Sentechtipsvn đang chờ kiểm tra đăng nhập, thư viện và tải IPA sau khi cài trên thiết bị.",
-      "changelog": [
-        "Đổi mã gói Sileo, Bundle ID và mã nhận diện trong chữ ký sang com.sentechtipsvn.iparanger.",
-        "Cài ứng dụng vào thư mục riêng IPARangerVN.app. Tiếp tục sử dụng vị trí thư viện IPA của bản VN trước.",
-        "Giữ nền chức năng 0.4.3. Bản Việt hóa dựa trên IPARanger của 0xkuj và ipatool của Majd Alfhaily."
-      ],
-      "steps": [
-        "Trước khi gỡ bản cũ, xuất các IPA cần giữ sang Tệp.",
-        "Gỡ IPARanger VN mang mã cũ, làm mới nguồn Sentechtipsvn trong Sileo rồi tìm và cài IPARanger VN. Kiểm tra mã gói com.sentechtipsvn.iparanger.",
-        "Mở ứng dụng, kiểm tra thư viện, vùng cửa hàng và ngôn ngữ. Đăng nhập lại nếu được yêu cầu, rồi thử tải một ứng dụng bằng Apple ID của mình."
-      ],
-      "card_summary": "Tìm phiên bản · Quản lý IPA"
+      "card_summary": "Đồng bộ lời nhạc · Xuất LRC",
+      "release_status": "coming_soon",
+      "release_notice": "SenLyrics Studio đang được hoàn thiện. Tạm ngừng phát hành và tải xuống cho đến khi có thông báo chính thức."
     }
-  ],
-  "support_email": "hongocsen@icloud.com",
-  "x_profile_url": "https://x.com/Sentechtips_VN"
+  ]
 }
