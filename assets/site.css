@@ -283,3 +283,24 @@ body {
   .source-address.is-copied .copy-symbol > .icon:last-child { animation: none; }
   .card:active, button:active, .primary:active, .details:active { transform: none; }
 }
+
+/* Unreleased products: neutral and non-interactive install status. */
+.coming-soon-label {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .48rem .65rem; min-height: 2.75rem; border-radius: 2rem;
+  background: #e8ebea; color: #626968; border: 1px solid #cfd5d2;
+  font-size: .82rem; font-weight: 650; white-space: nowrap; cursor: default;
+}
+:root[data-theme="dark"] .coming-soon-label {
+  background: #303b36; color: #c3cbc7; border-color: #48554e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .coming-soon-label {
+    background: #303b36; color: #c3cbc7; border-color: #48554e;
+  }
+}
+.coming-soon .card-copy h3 a { color: var(--text); }
+.coming-soon .app-icon { opacity: .8; }
+.coming-soon-install { width: 100%; min-height: 3.15rem; border-radius: .9rem; font-size: 1rem; }
+.coming-soon-install:active { transform: none; }
+@media(max-width:374px) { .coming-soon-label { padding-inline: .45rem; font-size: .75rem; } }

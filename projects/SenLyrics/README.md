@@ -1,5 +1,7 @@
 # SenLyrics Studio
 
+> Sắp ra mắt — tạm ngừng phân phối các bản beta qua nguồn Sileo.
+
 Bấm beat để đồng bộ lời theo dòng hoặc từng từ, nghe lại và xuất LRC trên iPhone.
 
 ## Thay đổi trong 0.5.0 beta 1

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
-ASSET_VERSION = '20261203-motion21'
+ASSET_VERSION = '20261205-coming-soon'
 
 
 def x_profile_url(catalog):
@@ -112,14 +112,47 @@ def write_guide(entry, profile, source_url):
     (SITE / entry['guide_path']).write_text(guide)
 
 
+def write_coming_soon_guide(entry, profile, source_url):
+    title = escape(entry['name'])
+    features = ''.join(f'<li>{icon("check")}<span>{escape(feature)}</span></li>' for feature in entry['features'])
+    guide = page_head(entry['name'] + ' · Chi tiết', '../', source_url=source_url, description=entry['summary'], relative=entry['guide_path']) + f'''
+<body><main class="shell detail-page">
+<nav class="topbar detail-nav" aria-label="Điều hướng"><a class="back" href="../">{icon('back')}<span>Tất cả tiện ích</span></a>{theme_control()}</nav>
+<header class="package-header"><img class="package-icon" src="../icons/{escape(entry['icon'])}" alt="" width="84" height="84">
+<div><h1>{title}</h1><p class="package-version"><span class="coming-soon-label">Sắp ra mắt</span></p></div></header>
+<div class="detail-sections">
+<section class="panel"><h2>Giới thiệu</h2><p>{escape(entry['summary'])}</p></section>
+<section class="panel"><h2>Chức năng dự kiến</h2><ul class="feature-list">{features}</ul></section>
+<section class="panel"><h2>Trạng thái phát hành</h2><p>{escape(entry['release_notice'])}</p></section>
+</div>
+<div class="install"><button class="coming-soon-label coming-soon-install" type="button" disabled>Sắp ra mắt</button><p>Chưa mở tải xuống.</p></div>
+<footer class="site-footer detail-footer"><a class="x-profile" href="{escape(profile)}" rel="noopener noreferrer" aria-label="Sentechtipsvn trên X">{icon('x')}<span>Theo dõi trên X</span></a><span>© 2026 Sentechtipsvn</span></footer>
+</main></body></html>
+'''
+    (SITE / entry['guide_path']).write_text(guide)
+
+
 def write_web(catalog, public, source_url):
-    (SITE / 'packages.json').write_text(json.dumps({'name': catalog['name'], 'source': source_url, 'packages': public}, ensure_ascii=False, indent=2) + '\n')
+    upcoming = catalog.get('coming_soon', [])
+    preview_keys = ('slug', 'name', 'icon', 'summary', 'features', 'guide_path', 'card_summary', 'release_status', 'release_notice')
+    previews = [{key: entry[key] for key in preview_keys if key in entry} for entry in upcoming]
+    (SITE / 'packages.json').write_text(json.dumps({'name': catalog['name'], 'source': source_url, 'packages': public, 'coming_soon': previews}, ensure_ascii=False, indent=2) + '\n')
+    for entry in upcoming:
+        write_coming_soon_guide(entry, x_profile_url(catalog), source_url)
     cards = []
-    by_slug = {entry['slug']: entry for entry in public}
+    entries = public + previews
+    by_slug = {entry['slug']: entry for entry in entries}
     order = ['senlyrics', 'iparanger-vn', 'quickcontrol', 'senswipe', 'sharewifi']
     ordered = [by_slug[slug] for slug in order if slug in by_slug]
-    ordered.extend(entry for entry in public if entry['slug'] not in order)
+    ordered.extend(entry for entry in entries if entry['slug'] not in order)
     for entry in ordered:
+        if entry.get('release_status') == 'coming_soon':
+            cards.append(f'''<article class="card coming-soon">
+<img class="app-icon" src="icons/{escape(entry['icon'])}" alt="" width="52" height="52" loading="lazy" decoding="async">
+<div class="card-copy"><h3><a href="{escape(entry['guide_path'])}">{escape(entry['name'])}</a></h3>
+<p class="summary">{escape(entry.get('card_summary', entry['summary']))}</p></div>
+<span class="coming-soon-label">Sắp ra mắt</span></article>''')
+            continue
         version = entry['version'].replace('~beta', ' · beta ')
         system = entry.get('system', 'iOS 15.8.8')
         ios_badge = system.split(' theo ')[0].replace(' trở lên', '+')
@@ -129,6 +162,9 @@ def write_web(catalog, public, source_url):
 <div class="metadata"><span class="version">{escape(version)}</span><span class="badge" title="{escape(system)}">{escape(ios_badge)}</span></div>
 <p class="summary">{escape(entry.get('card_summary', entry['summary']))}</p></div>
 <a class="details" href="{escape(entry['guide_path'])}" aria-label="Chi tiết {escape(entry['name'])}">Chi tiết</a></article>''')
+    count = f'{len(public)} gói'
+    if upcoming:
+        count += f' · {len(upcoming)} sắp ra mắt'
     page = page_head('Sentechtipsvn · Tweak cho iPhone', source_url=source_url, description=HOME_DESCRIPTION) + f'''
 <body><main class="shell home-page">
 <header>
@@ -140,7 +176,7 @@ def write_web(catalog, public, source_url):
 </header>
 <section class="catalog" aria-labelledby="catalog-title"><h2 id="catalog-title">Khám phá tiện ích</h2><div class="grid">{''.join(cards)}</div></section>
 <aside class="trust-note"><strong>Minh bạch trước khi cài đặt</strong><p>Kiểm tra phiên bản, môi trường rootless và tình trạng kiểm thử trong từng tiện ích. Cài đặt qua Sileo.</p></aside>
-<footer class="site-footer home-footer"><div class="footer-line"><a href="{escape(x_profile_url(catalog))}" rel="noopener noreferrer">X · @Sentechtips_VN ↗</a><a href="mailto:{escape(catalog['support_email'])}">Liên hệ</a></div><p class="copyright">© 2026 Sentechtipsvn</p><p class="package-count">{len(public)} gói</p></footer>
+<footer class="site-footer home-footer"><div class="footer-line"><a href="{escape(x_profile_url(catalog))}" rel="noopener noreferrer">X · @Sentechtips_VN ↗</a><a href="mailto:{escape(catalog['support_email'])}">Liên hệ</a></div><p class="copyright">© 2026 Sentechtipsvn</p><p class="package-count">{count}</p></footer>
 </main></body></html>
 '''
     (SITE / 'index.html').write_text(page)

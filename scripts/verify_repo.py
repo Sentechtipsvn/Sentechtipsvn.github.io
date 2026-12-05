@@ -75,8 +75,11 @@ def verify_public_pages(catalog):
     support = support_url(catalog)
     profile = x_profile_url(catalog)
     add_source = 'sileo://source/' + canonical
-    entries = {item['guide_path']: item for item in catalog['packages']}
+    active_guides = {item['guide_path'] for item in catalog['packages']}
+    upcoming = {item['guide_path']: item for item in catalog.get('coming_soon', [])}
+    entries = {item['guide_path']: item for item in catalog['packages'] + list(upcoming.values())}
     guides = set(entries)
+    check(not active_guides.intersection(upcoming), 'Active and upcoming guides must be disjoint')
     image = (SITE / SOCIAL_IMAGE_PATH).read_bytes()
     check(image.startswith(b'\xff\xd8') and image.endswith(b'\xff\xd9'), 'Invalid social preview JPEG')
     check(0 < len(image) < 500_000, 'Social preview JPEG exceeds size budget')
@@ -89,19 +92,27 @@ def verify_public_pages(catalog):
         check(expected in head and head.count('property="og:image"') == 1 and head.count('name="twitter:card"') == 1, f'Invalid social metadata: {relative}')
         page = PublicPage()
         page.feed(content)
-        allowed = {support, profile, add_source, './'} | guides | HANDBOOK_LINKS if relative == 'index.html' else {profile, add_source, '../'}
+        allowed = {support, profile, add_source, './'} | guides | HANDBOOK_LINKS if relative == 'index.html' else {profile, '../'} if relative in upcoming else {profile, add_source, '../'}
         check(set(page.links) <= allowed, f'Unexpected public link: {relative}')
-        check(add_source in page.links, f'Missing source link: {relative}')
+        check((add_source in page.links) == (relative not in upcoming), f'Incorrect install availability: {relative}')
         check('github.com' not in content and '.deb' not in content, f'Source/download reference: {relative}')
         check('© 2026 Sentechtipsvn' in content, f'Missing copyright year: {relative}')
         if relative == 'index.html':
             check(profile in page.links and HANDBOOK_LINKS <= set(page.links), 'Missing handbook or X links')
             check('<details class="handbook" id="handbook">' in content and content.count('class="handbook-topic"') == 12, 'Missing handbook sections')
-            check(content.count('class="details"') == len(guides), 'Missing detail buttons')
+            check(content.count('class="details"') == len(active_guides), 'Missing active detail buttons')
+            check(content.count('class="card coming-soon"') == len(upcoming), 'Incorrect coming-soon cards')
+            check(content.count('<span class="coming-soon-label">Sắp ra mắt</span>') == len(upcoming), 'Missing coming-soon labels')
             check(support in page.links and '>Liên hệ</a>' in content, 'Home contact must open the approved email')
             check('Liên hệ qua email' not in content, 'Home contact label must be concise')
-            count = f'<p class="package-count">{len(guides)} gói</p></footer>'
-            check(count in content and content.count(f'{len(guides)} gói') == 1, 'Package count must appear only at the end of the footer')
+            count = f'{len(active_guides)} gói'
+            if upcoming:
+                count += f' · {len(upcoming)} sắp ra mắt'
+            check(f'<p class="package-count">{count}</p></footer>' in content, 'Incorrect footer count')
+        elif relative in upcoming:
+            check(profile in page.links and 'coming-soon-install" type="button" disabled' in content, 'Missing disabled release button')
+            check(escape(upcoming[relative]['release_notice']) in content, 'Missing release notice')
+            check(all(escape(feature) in content for feature in upcoming[relative]['features']), 'Missing planned features')
         else:
             check(profile in page.links and 'mailto:' not in content and catalog['support_email'] not in content, 'Details footer must use X instead of email')
             check(all(label in content for label in ['Giới thiệu', 'Chức năng chính', 'iOS hỗ trợ']), 'Missing detail section')
@@ -123,6 +134,14 @@ def main():
     seen = set()
     public = json.loads((SITE / 'packages.json').read_text())
     check(public['source'] == canonical, 'Public source metadata must use canonical_url')
+    upcoming = catalog.get('coming_soon', [])
+    check({item['slug'] for item in public.get('coming_soon', [])} == {item['slug'] for item in upcoming}, 'Incorrect upcoming public metadata')
+    check(all('file' not in item and 'previous_downloads' not in item for item in public.get('coming_soon', [])), 'Upcoming metadata exposes package file')
+    for item in upcoming:
+        check(item['release_status'] == 'coming_soon', 'Invalid upcoming state')
+        check(item['package'] not in {entry['package'] for entry in catalog['packages']}, 'Upcoming package is active')
+        for filename in [item['file'], *item.get('previous_downloads', {})]:
+            check(not (SITE / 'debs' / filename).exists() and not (SITE / 'archive' / filename).exists(), f'Upcoming package still downloadable: {filename}')
     for paragraph in data.decode().strip().split('\n\n'):
         entry = parse_control(paragraph)
         key = entry['Package'], entry['Version'], entry['Architecture']
