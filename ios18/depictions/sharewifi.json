@@ -13,7 +13,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Kiểm thử điều khiển Wi-Fi và Bluetooth riêng lẻ. Chỉ thao tác khi thiết bị mở khóa và API hệ thống đáp ứng điều kiện. Hotspot, 4G, thao tác nhóm và menu nhấn giữ tạm khóa.\n\n**Bản thử nghiệm. Đã build và kiểm tra gói, chưa xác nhận hoạt động trên máy thật.**"
+          "markdown": "Kiểm thử điều khiển Wi-Fi và Bluetooth riêng lẻ. Chỉ thao tác khi thiết bị mở khóa và API hệ thống đáp ứng điều kiện. Hotspot, 4G, thao tác nhóm và menu nhấn giữ tạm khóa.\n\n**Kiểm thử ngày 06/12/2026.** Đã cài trên iPhone 11 chạy iOS 18.6.2. Ứng dụng báo “Đã bật Wi-Fi” và công tắc hiển thị Bật."
         },
         {
           "class": "DepictionTableTextView",
@@ -43,8 +43,8 @@
         },
         {
           "class": "DepictionTableButtonView",
-          "title": "Liên hệ qua email",
-          "action": "mailto:hongocsen@icloud.com",
+          "title": "Trang chủ Sentechtipsvn",
+          "action": "https://sentechtipsvn.github.io/",
           "openExternal": 1
         }
       ]
@@ -59,7 +59,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- Port thử nghiệm cho iPhone 11.\n- Xuất chẩn đoán JSON.\n- Không nạp module Control Center cũ.\n- Cần kiểm thử trên thiết bị; dùng bản iOS 15 trên nguồn chính nếu phù hợp."
+          "markdown": "- Port thử nghiệm cho iPhone 11.\n- Xuất chẩn đoán JSON.\n- Không nạp module Control Center cũ.\n- Đã cài và mở thử trên iPhone 11 chạy iOS 18.6.2. Xem kết quả ở mục Giới thiệu."
         }
       ]
     }

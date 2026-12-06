@@ -1,1 +1,51 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Sentechtipsvn · iOS 18 Beta</title><style>body{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;max-width:680px;margin:0 auto;padding:24px;line-height:1.6;background:#f3f8f4;color:#163b2a}h1,h2{line-height:1.2}section{background:#fff;border:1px solid #cce3d3;border-radius:20px;padding:20px;margin:16px 0}a{color:#168a61}.add{display:block;text-align:center;background:#168a61;color:white;border-radius:16px;padding:14px;text-decoration:none;font-weight:600}.version,footer{font-size:.9rem;opacity:.8}code{overflow-wrap:anywhere}button{font:inherit;border:1px solid #168a61;border-radius:10px;padding:8px 12px;background:transparent;color:inherit}@media(prefers-color-scheme:dark){body{background:#101c16;color:#e0f2e6}section{background:#1a2b20;border-color:#355540}a{color:#7ed1a1}}</style></head><body><p><a href="../">← Nguồn chính</a></p><h1>QuickControl và ShareWifi cho iOS 18</h1><p>Chỉ dành cho iPhone 11, iOS 18.6.2, jailbreak rootless. Hai bản beta có trong nguồn Sentechtipsvn đang dùng.</p><section><h2>Nguồn Sileo</h2><p><code id="source">https://sentechtipsvn.github.io/</code></p><p><button type="button" id="copy">Sao chép nguồn</button></p><a class="add" href="sileo://source/https://sentechtipsvn.github.io/">Thêm nguồn vào Sileo</a></section><section id="quickcontrol"><h2>QuickControl</h2><p class="version">0.3.0~beta1</p><p>Khay tiện ích nổi, hai khay Cá nhân và Giao hàng, QR, URL, Shortcuts, sao lưu và khôi phục. Wi-Fi và Bluetooth qua ShareWifi. Chưa có tích hợp Control Center gốc; 4G, Hotspot và AirDrop tạm khóa.</p></section><section id="sharewifi"><h2>ShareWifi</h2><p class="version">0.2.2~beta1</p><p>Kiểm thử điều khiển Wi-Fi và Bluetooth riêng lẻ. Chỉ thao tác khi thiết bị mở khóa và API hệ thống đáp ứng điều kiện. Hotspot, 4G, thao tác nhóm và menu nhấn giữ tạm khóa.</p></section><section><h2>Kiểm thử</h2><p>Chỉ cài trên đúng thiết bị. Sao lưu cấu hình. Trong Sileo, làm mới nguồn Sentechtipsvn. Cài ShareWifi trước và respring; thử Wi-Fi/Bluetooth rồi cài QuickControl và respring. Mở mục Chẩn đoán để xuất JSON. Nếu gặp lỗi SpringBoard, tắt nạp tweak hoặc gỡ gói.</p><p>Đã xác minh cấu trúc và chữ ký gói; chưa kiểm chứng hoạt động trên iPhone thật.</p></section><footer>© 2026 Sentechtipsvn</footer><script>document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("source").textContent);document.getElementById("copy").textContent="Đã sao chép"}catch(e){document.getElementById("copy").textContent="Hãy sao chép địa chỉ thủ công"}});</script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Tweak cho iPhone 11 chạy iOS 18.6.2 · Sentechtipsvn</title>
+  <meta name="description" content="QuickControl mở khay tiện ích nổi, ShareWifi bật Wi-Fi và IPARanger VN mở được trên iPhone 11 jailbreak. Xem ảnh kiểm thử và thêm nguồn vào Sileo.">
+  <link rel="canonical" href="https://sentechtipsvn.github.io/ios18/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tweak chạy trên iPhone 11 · iOS 18.6.2">
+  <meta property="og:description" content="Xem khay nổi QuickControl và công tắc Wi-Fi của ShareWifi trên máy thật. Có trên nguồn Sileo Sentechtipsvn.">
+  <meta property="og:url" content="https://sentechtipsvn.github.io/ios18/">
+  <meta property="og:image" content="https://sentechtipsvn.github.io/ios18/media/social-ios18.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Khay QuickControl và giao diện ShareWifi trên iPhone 11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QuickControl và ShareWifi trên iOS 18.6.2">
+  <meta name="twitter:description" content="Ảnh kiểm thử trên iPhone 11 và nguồn cài đặt trong Sileo.">
+  <meta name="twitter:image" content="https://sentechtipsvn.github.io/ios18/media/social-ios18.jpg">
+  <link rel="stylesheet" href="campaign.css">
+</head>
+<body><main>
+  <nav><a href="../">‹ Nguồn Sentechtipsvn</a><a href="https://x.com/Sentechtips_VN">@Sentechtips_VN</a></nav>
+  <header><p class="date">Kiểm thử ngày 06/12/2026</p><h1>Tweak cho iPhone 11<br><span>chạy iOS 18.6.2</span></h1>
+    <p class="intro">Một chạm để mở khay Cá nhân. Một công tắc để bật Wi-Fi. Đây là hình ảnh QuickControl và ShareWifi khi chạy trên iPhone 11 đã jailbreak rootless.</p>
+    <a class="main-action" href="sileo://source/https://sentechtipsvn.github.io/">Thêm nguồn vào Sileo</a>
+    <div class="address"><code id="source">https://sentechtipsvn.github.io/</code><button id="copy" type="button">Sao chép</button><span id="copy-result" role="status"></span></div>
+  </header>
+  <div class="products">
+    <article id="quickcontrol"><div class="product-head"><img src="../icons/quickcontrol.png" alt="" width="48" height="48"><div><h2>QuickControl</h2><small>0.3.0 beta 1</small></div></div>
+      <p>Mở khay Cá nhân ngay trên màn hình đang dùng. Trong ảnh, QR nhanh, Ghi chú, Máy ảnh và các tiện ích khác nằm cùng một chỗ.</p>
+      <a class="screen" href="media/quickcontrol-iphone11.png" aria-label="Mở ảnh đầy đủ của khay QuickControl"><img src="media/quickcontrol-iphone11.png" alt="Khay Cá nhân đang mở, hiển thị hai hàng tiện ích" width="828" height="1792"></a>
+    </article>
+    <article id="sharewifi"><div class="product-head"><img src="../icons/sharewifi.png" alt="" width="48" height="48"><div><h2>ShareWifi</h2><small>0.2.2 beta 1</small></div></div>
+      <p>Trong lần thử, ShareWifi báo “Đã bật Wi-Fi” và công tắc chuyển sang Bật. Trạng thái Bluetooth hiển thị ngay bên dưới.</p>
+      <a class="screen" href="media/sharewifi-iphone11.png" aria-label="Mở ảnh đầy đủ của ShareWifi"><img src="media/sharewifi-iphone11.png" alt="ShareWifi báo Đã bật Wi-Fi, công tắc Wi-Fi bật và Bluetooth tắt" width="828" height="1792"></a>
+    </article>
+  </div>
+  <section class="also"><img src="../icons/iparanger-vn.png" alt="" width="52" height="52"><div><h2>IPARanger VN</h2><p>Ứng dụng tìm phiên bản và quản lý thư viện IPA cũng đã được mở thử trên iPhone 11 chạy iOS 18.6.2.</p><a href="../guides/iparanger-vn.html">Xem chi tiết IPARanger VN ›</a></div></section>
+  <section class="install"><h2>Cài hai bản beta</h2><p>Đã có nguồn Sentechtipsvn? Mở Sileo, làm mới nguồn và tìm tên gói. Cài ShareWifi trước, respring, sau đó cài QuickControl và respring.</p>
+  <p>Hai bản beta này dành cho iPhone 11 chạy iOS 18.6.2 rootless. Dữ liệu di động, Điểm truy cập cá nhân, AirDrop và mô-đun Control Center gốc nằm ngoài phạm vi của đợt thử này.</p></section>
+  <footer><a href="https://twitter.com/intent/tweet?text=M%E1%BB%99t+ch%E1%BA%A1m+m%E1%BB%9F+khay+C%C3%A1+nh%C3%A2n+v%E1%BB%9Bi+QuickControl.+B%E1%BA%ADt+Wi-Fi+ngay+trong+ShareWifi.+Hai+b%E1%BA%A3n+beta+%C4%91%C3%A3+ch%E1%BA%A1y+tr%C3%AAn+iPhone+11+jailbreak+rootless%2C+iOS+18.6.2.+Xem+%E1%BA%A3nh+th%E1%BA%ADt+v%C3%A0+th%C3%AAm+ngu%E1%BB%93n+v%C3%A0o+Sileo%3A&amp;url=https%3A%2F%2Fsentechtipsvn.github.io%2Fios18%2F&amp;hashtags=iOSJailbreak">Chia sẻ trên X</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsentechtipsvn.github.io%2Fios18%2F">Chia sẻ trên Facebook</a><br>© Sentechtipsvn · 2026</footer>
+</main><script>
+document.getElementById('copy').addEventListener('click', async () => {
+  const address = document.getElementById('source').textContent;
+  const result = document.getElementById('copy-result');
+  try { await navigator.clipboard.writeText(address); result.textContent = 'Đã sao chép'; }
+  catch { result.textContent = 'Nhấn giữ địa chỉ để sao chép'; }
+});
+</script></body></html>

@@ -13,7 +13,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Khay tiện ích nổi, hai khay Cá nhân và Giao hàng, QR, URL, Shortcuts, sao lưu và khôi phục. Wi-Fi và Bluetooth qua ShareWifi. Chưa có tích hợp Control Center gốc; 4G, Hotspot và AirDrop tạm khóa.\n\n**Bản thử nghiệm. Đã build và kiểm tra gói, chưa xác nhận hoạt động trên máy thật.**"
+          "markdown": "Khay tiện ích nổi, hai khay Cá nhân và Giao hàng, QR, URL, Shortcuts, sao lưu và khôi phục. Wi-Fi và Bluetooth qua ShareWifi. Chưa có tích hợp Control Center gốc; 4G, Hotspot và AirDrop tạm khóa.\n\n**Kiểm thử ngày 06/12/2026.** Đã cài trên iPhone 11 chạy iOS 18.6.2. Khay nổi Cá nhân mở được và hiển thị các tiện ích."
         },
         {
           "class": "DepictionTableTextView",
@@ -43,8 +43,8 @@
         },
         {
           "class": "DepictionTableButtonView",
-          "title": "Liên hệ qua email",
-          "action": "mailto:hongocsen@icloud.com",
+          "title": "Trang chủ Sentechtipsvn",
+          "action": "https://sentechtipsvn.github.io/",
           "openExternal": 1
         }
       ]
@@ -59,7 +59,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- Port thử nghiệm cho iPhone 11.\n- Xuất chẩn đoán JSON.\n- Không nạp module Control Center cũ.\n- Cần kiểm thử trên thiết bị; dùng bản iOS 15 trên nguồn chính nếu phù hợp."
+          "markdown": "- Port thử nghiệm cho iPhone 11.\n- Xuất chẩn đoán JSON.\n- Không nạp module Control Center cũ.\n- Đã cài và mở thử trên iPhone 11 chạy iOS 18.6.2. Xem kết quả ở mục Giới thiệu."
         }
       ]
     }
