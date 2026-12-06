@@ -43,6 +43,23 @@ def support_url(catalog):
     return 'mailto:' + email
 
 
+def package_versions(entries):
+    """Flatten product metadata into indexed versions without duplicating product cards."""
+    rows = []
+    for entry in entries:
+        primary = {k: v for k, v in entry.items() if k != 'variants'}
+        rows.append(primary)
+        for variant in entry.get('variants', []):
+            if not {'file','version','firmware','depiction_slug'} <= variant.keys():
+                raise ValueError('Incomplete variant metadata')
+            if any(k in variant for k in ('package','slug','name','guide_path','icon','variants','previous_downloads')):
+                raise ValueError('Variant cannot override product identity')
+            rows.append({**primary, **variant})
+    if len({(e['package'], e['version']) for e in rows}) != len(rows) or len({e['file'] for e in rows}) != len(rows) or len({e.get('depiction_slug', e['slug']) for e in rows}) != len(rows):
+        raise ValueError('Duplicate package version, filename or depiction')
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--base-url', help='Asset/download URL for this deployment; Sileo always uses canonical_url')
@@ -63,7 +80,9 @@ def main():
     if len(by_id) != len(entries):
         raise ValueError('Duplicate package ID in catalog')
     previous = {name: digest for e in entries for name, digest in e.get('previous_downloads', {}).items()}
-    active = {e['file'] for e in entries}
+    versions = package_versions(entries)
+    by_file = {e['file']: e for e in versions}
+    active = set(by_file)
     actual = {p.name for p in (SITE / 'debs').glob('*.deb')}
     if actual != active | previous.keys() or active.intersection(previous):
         raise ValueError('Package files differ from the active and retained downloads in the catalog')
@@ -72,12 +91,14 @@ def main():
             raise ValueError(f'Retained package changed: {name}')
     scanned = run('dpkg-scanpackages', '--multiversion', 'debs', cwd=SITE)
     paragraphs = []
-    public = []
+    indexed = {}
     for paragraph in scanned.strip().split('\n\n'):
         fields = parse_control(paragraph)
         if Path(fields['Filename']).name in previous:
             continue
-        e = by_id[fields['Package']]
+        e = by_file[Path(fields['Filename']).name]
+        if fields['Package'] != e['package']:
+            raise ValueError('Unexpected package ID')
         if fields['Version'] != e['version'] or fields['Architecture'] != 'iphoneos-arm64':
             raise ValueError(f'Unexpected version/architecture: {e["name"]}')
         path = SITE / fields['Filename']
@@ -91,9 +112,9 @@ def main():
         fields['Homepage'] = base + e['guide_path']
         fields['Icon'] = base + 'icons/' + e['icon']
         guide = base + e['guide_path']
-        write_guide(e, x_profile_url(catalog), source_url)
         fields['Depiction'] = guide
-        fields['SileoDepiction'] = base + 'depictions/' + e['slug'] + '.json'
+        depiction_slug = e.get('depiction_slug', e['slug'])
+        fields['SileoDepiction'] = base + 'depictions/' + depiction_slug + '.json'
         paragraphs.append('\n'.join(f'{k}: {v}' for k, v in fields.items()))
         description = e['summary'] + '\n\n' + '\n'.join('- ' + f for f in e['features'])
         depiction = {'class': 'DepictionTabView', 'minVersion': '0.4', 'tintColor': '#168A61', 'tabs': [
@@ -114,9 +135,17 @@ def main():
                 {'class': 'DepictionMarkdownView', 'markdown': '\n'.join('- ' + c for c in e['changelog'])}
             ]}
         ]}
-        (SITE / 'depictions' / (e['slug'] + '.json')).write_text(json.dumps(depiction, ensure_ascii=False, indent=2) + '\n')
-        public.append({**e, 'size': path.stat().st_size,
-                       'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'guide': guide})
+        (SITE / 'depictions' / (depiction_slug + '.json')).write_text(json.dumps(depiction, ensure_ascii=False, indent=2) + '\n')
+        indexed[e['file']] = {'size': path.stat().st_size, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'guide': guide}
+    if set(indexed) != active:
+        raise ValueError('Not every catalog version was indexed')
+    public = []
+    for entry in entries:
+        write_guide(entry, x_profile_url(catalog), source_url)
+        record = {**entry, **indexed[entry['file']]}
+        if entry.get('variants'):
+            record['variants'] = [{**v, **indexed[v['file']]} for v in entry['variants']]
+        public.append(record)
     packages = ('\n\n'.join(paragraphs) + '\n\n').encode()
     (SITE / 'Packages').write_bytes(packages)
     (SITE / 'Packages.gz').write_bytes(gzip.compress(packages, mtime=0))
@@ -135,7 +164,7 @@ def main():
     (SITE / 'Release').write_text('\n'.join(release) + '\n')
     (SITE / '.nojekyll').touch()
     write_web(catalog, public, source_url)
-    print(f'Built {len(public)} packages for {base}')
+    print(f'Built {len(public)} products / {len(indexed)} versions for {base}')
 
 
 

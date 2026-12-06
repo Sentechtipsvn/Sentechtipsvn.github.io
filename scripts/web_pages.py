@@ -93,6 +93,18 @@ def write_guide(entry, profile, source_url):
     features = ''.join(f'<li>{icon("check")}<span>{escape(feature)}</span></li>' for feature in entry['features'])
     device = escape(entry.get('device', 'iPhone 7 Plus'))
     environment = escape(entry.get('environment', 'Dopamine rootless · arm64'))
+    variants = entry.get('variants', [])
+    extra = ''
+    if variants:
+        extra = '<section class="panel"><h2>Phiên bản theo iOS</h2><p>Chọn đúng phiên bản trong Sileo. Bản gốc: ' + version + ' · ' + escape(system) + '.</p>'
+        for variant in variants:
+            variant_version = escape(variant['version'].replace('~beta', ' · beta '))
+            extra += '<h3>' + variant_version + ' · ' + escape(variant['system']) + '</h3>'
+            extra += '<p class="muted">' + escape(variant['device']) + ' · ' + escape(variant['environment']) + '</p>'
+            extra += '<ul class="feature-list">' + ''.join('<li>' + icon('check') + '<span>' + escape(feature) + '</span></li>' for feature in variant['features']) + '</ul>'
+            extra += '<p>' + escape(variant['status']) + '</p><p>' + escape(variant['install']) + '</p>'
+        extra += '</section>'
+        version += ' / ' + escape(variants[-1]['version'].replace('~beta', ' · beta '))
     guide = page_head(entry['name'] + ' · Chi tiết', '../', source_url=source_url, description=entry['summary'], relative=entry['guide_path']) + f'''
 <body><main class="shell detail-page">
 <nav class="topbar detail-nav" aria-label="Điều hướng"><a class="back" href="../">{icon('back')}<span>Tất cả tiện ích</span></a>{theme_control()}</nav>
@@ -104,6 +116,7 @@ def write_guide(entry, profile, source_url):
 <section class="panel compatibility"><h2>iOS hỗ trợ</h2><p class="system-title">{escape(system_title)}</p>
 {f'<p class="muted">{escape(qualification)}</p>' if qualification else ''}<p class="muted">{device} · {environment}</p></section>
 <section class="panel"><h2>Tình trạng kiểm thử</h2><p>{escape(entry["status"])}</p><p class="compatibility-note">Điều kiện khai báo không đồng nghĩa đã kiểm thử trên mọi thiết bị.</p></section>
+{extra}
 </div>
 <div class="install"><a class="primary" href="sileo://source/{escape(source_url)}">Thêm nguồn vào Sileo</a><p>Cài đặt và cập nhật trong Sileo.</p></div>
 <footer class="site-footer detail-footer"><a class="x-profile" href="{escape(profile)}" rel="noopener noreferrer" aria-label="Sentechtipsvn trên X">{icon('x')}<span>Theo dõi trên X</span></a><span>© 2026 Sentechtipsvn</span></footer>
@@ -156,6 +169,10 @@ def write_web(catalog, public, source_url):
         version = entry['version'].replace('~beta', ' · beta ')
         system = entry.get('system', 'iOS 15.8.8')
         ios_badge = system.split(' theo ')[0].replace(' trở lên', '+')
+        if entry.get('variants'):
+            version = entry['variants'][-1]['version'].replace('~beta', ' · beta ')
+            ios_badge = ' / '.join([ios_badge, *[v['system'].removeprefix('iOS ') for v in entry['variants']]])
+            system = ' / '.join([system, *[v['system'] + ' (beta)' for v in entry['variants']]])
         cards.append(f'''<article class="card">
 <img class="app-icon" src="icons/{escape(entry['icon'])}" alt="" width="52" height="52" loading="lazy" decoding="async">
 <div class="card-copy"><h3><a href="{escape(entry['guide_path'])}">{escape(entry['name'])}</a></h3>
