@@ -1,0 +1,61 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tintColor": "#168A61",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Giới thiệu",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "ShareWifi — iOS 18 Beta"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Kiểm thử điều khiển Wi-Fi và Bluetooth riêng lẻ. Chỉ thao tác khi thiết bị mở khóa và API hệ thống đáp ứng điều kiện. Hotspot, 4G, thao tác nhóm và menu nhấn giữ tạm khóa.\n\n**Bản thử nghiệm. Đã build và kiểm tra gói, chưa xác nhận hoạt động trên máy thật.**"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Phiên bản",
+          "text": "0.2.2~beta1"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Thiết bị",
+          "text": "iPhone 11 (iPhone12,1)"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Hệ điều hành",
+          "text": "iOS 18.6.2"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Môi trường",
+          "text": "Jailbreak rootless · arm64e"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Hướng dẫn kiểm thử",
+          "action": "https://sentechtipsvn.github.io/ios18/#sharewifi",
+          "openExternal": 1
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Thay đổi",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "0.2.2~beta1"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Port thử nghiệm cho iPhone 11.\n- Xuất chẩn đoán JSON.\n- Không nạp module Control Center cũ.\n- Cần kiểm thử trên thiết bị; dùng bản iOS 15 trên nguồn chính nếu phù hợp."
+        }
+      ]
+    }
+  ]
+}

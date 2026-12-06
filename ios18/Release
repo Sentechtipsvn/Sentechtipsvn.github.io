@@ -1,0 +1,24 @@
+Origin: Sentechtipsvn iOS 18 Beta
+Label: Sentechtipsvn iOS 18 Beta
+Suite: beta
+Codename: ios18
+Version: 1.0
+Components: main
+Architectures: iphoneos-arm64
+Description: Experimental rootless packages for iPhone 11 iOS 18.6.2
+Date: Sun, 06 Dec 2026 00:11:03 UTC
+MD5Sum:
+ 09a54f51ad2d6785c932941dbba7d49d 1754 Packages
+ d65d698f23a0e59ab27826d1d7bae634 697 Packages.gz
+ 297d7b4aeab0751b6c6ea9fcb11b27fa 833 Packages.bz2
+ 4ea0e2752334295cca48648287f5ec5a 760 Packages.xz
+SHA256:
+ 92e0b9d440133df0f6efde4448ef0578b6e91edefa686eed192173f2315a0494 1754 Packages
+ 2007ae4d03e6c15c01179021b303cc4cab656b32b8a64a9e90e1595d3488671e 697 Packages.gz
+ 4a1081d9bf244c8b1d0787827afd4fb0dfbcdbae6dd090bfc48da48fdb8f6411 833 Packages.bz2
+ 8f599f38c3941273e1e20eaaf14995760be4ee2f6300122491ee1649bab7d87a 760 Packages.xz
+SHA512:
+ dc5935a2d6886675322be0818d7ab7c22413ba40d9c5990fe5f139e1bac5f0967a5bf5dd7c3d938ccbbc1d46952bf86f098044bd6c0ebfafc3b8fecb302893a1 1754 Packages
+ 437b67bb6341f0a0e502d661f583188b8823abe89d388ab1291716e45583db597edd6b868b5c31500ad75c8771442ad229e2f390ffab61e48fd9ab568c10a463 697 Packages.gz
+ 0070db43a2d8992c9e00a5479e706308502b02ba1585e65cf769e3c7f53076a1dd3f36fe5af3d367459991794df6e3a446bffbb08821925bdf1059060a4798d4 833 Packages.bz2
+ eeb25a4cc7c0f0769124b05abb9c5333d028f98fd2e0efc6edb179308a56b5d90763c89364243b28c37aae65da4e5cf15f72bfd18e21ee7b95d1a4aff1befadc 760 Packages.xz
