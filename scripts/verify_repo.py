@@ -10,7 +10,7 @@ import lzma
 from pathlib import Path
 import subprocess
 from urllib.parse import urlsplit
-from build_repo import ROOT, SITE, parse_control, support_url
+from build_repo import ROOT, SITE, parse_control, support_url, catalog_versions
 from web_pages import HOME_DESCRIPTION, SOCIAL_IMAGE_PATH, social_metadata, x_profile_url
 
 
@@ -93,6 +93,10 @@ def verify_public_pages(catalog):
         page = PublicPage()
         page.feed(content)
         allowed = {support, profile, add_source, './'} | guides | HANDBOOK_LINKS if relative == 'index.html' else {profile, '../'} if relative in upcoming else {profile, add_source, '../'}
+        if relative in active_guides:
+            variant_links = {'../' + v['guide_path'] for v in entries[relative].get('firmware_variants', [])}
+            check(variant_links <= set(page.links), f'Missing firmware guide: {relative}')
+            allowed |= variant_links
         check(set(page.links) <= allowed, f'Unexpected public link: {relative}')
         check((add_source in page.links) == (relative not in upcoming), f'Incorrect install availability: {relative}')
         check('github.com' not in content and '.deb' not in content, f'Source/download reference: {relative}')
@@ -131,6 +135,7 @@ def main():
     data = (SITE / 'Packages').read_bytes()
     for name, decode in [('Packages.gz', gzip.decompress), ('Packages.bz2', bz2.decompress), ('Packages.xz', lzma.decompress)]:
         check(decode((SITE / name).read_bytes()) == data, f'Compressed index differs: {name}')
+    expected = catalog_versions(catalog['packages'])
     seen = set()
     public = json.loads((SITE / 'packages.json').read_text())
     check(public['source'] == canonical, 'Public source metadata must use canonical_url')
@@ -148,7 +153,7 @@ def main():
         check(key not in seen, 'Duplicate package/version/architecture')
         seen.add(key)
         relative = entry['Filename']
-        check(relative.startswith('./debs/') and '..' not in Path(relative).parts, 'Invalid package filename')
+        check(key in expected and relative == './' + expected[key]['file'] and not Path(relative).is_absolute() and '..' not in Path(relative).parts, 'Invalid package filename')
         path = SITE / relative
         raw = path.read_bytes()
         check(len(raw) == int(entry['Size']), 'Deb size mismatch')
@@ -158,19 +163,21 @@ def main():
         for field in ['Package', 'Name', 'Version', 'Architecture', 'Depends']:
             check(control[field] == entry[field], f'Index overrides actual {field}')
         check(entry['Architecture'] == 'iphoneos-arm64', 'Unexpected architecture')
-        depiction_path = SITE / 'depictions' / Path(urlsplit(entry['SileoDepiction']).path).name
+        check(entry['SileoDepiction'] == canonical + expected[key]['depiction_path'], 'Unexpected native depiction URL')
+        depiction_path = SITE / expected[key]['depiction_path']
         depiction = json.loads(depiction_path.read_text())
-        guide_path = next(item['guide_path'] for item in catalog['packages'] if item['package'] == entry['Package'])
+        guide_path = expected[key]['guide_path']
         check(entry['Depiction'].endswith('/' + guide_path) and entry['Homepage'] == entry['Depiction'], 'Unexpected guide URL')
         actions = [view['action'] for tab in depiction['tabs'] for view in tab['views'] if 'action' in view]
         check(entry['Depiction'] in actions and support_url(catalog) in actions, 'Missing details/email button')
         check(set(actions) <= {entry['Depiction'], support_url(catalog)}, 'Unexpected Sileo depiction action')
         check(depiction['class'] == 'DepictionTabView' and len(depiction['tabs']) == 2, 'Invalid native depiction')
         check((SITE / 'icons' / Path(urlsplit(entry['Icon']).path).name).is_file(), 'Missing icon')
-    expected = {(item['package'], item['version'], 'iphoneos-arm64') for item in catalog['packages']}
-    published = {(item['package'], item['version'], 'iphoneos-arm64') for item in public['packages']}
-    check(seen == published == expected and len(seen) == len(catalog['packages']) == len(public['packages']),
+    published = catalog_versions(public['packages'])
+    check(seen == expected.keys() == published.keys() and len(catalog['packages']) == len(public['packages']),
           'Package identities differ between indexes and catalog')
+    for key in seen:
+        check(expected[key]['file'] == published[key]['file'], 'Public metadata has wrong filename')
     for item in catalog['packages']:
         for name, digest in item.get('previous_downloads', {}).items():
             check(Path(name).name == name and name != item['file'], 'Invalid old download name')

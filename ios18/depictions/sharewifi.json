@@ -40,6 +40,12 @@
           "title": "Hướng dẫn kiểm thử",
           "action": "https://sentechtipsvn.github.io/ios18/#sharewifi",
           "openExternal": 1
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Liên hệ qua email",
+          "action": "mailto:hongocsen@icloud.com",
+          "openExternal": 1
         }
       ]
     },

@@ -11,7 +11,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from build_repo import ROOT, SITE
+from build_repo import ROOT, SITE, catalog_versions
 
 
 def accepted(release):
@@ -70,8 +70,8 @@ def main():
                     raise ValueError(f'Sileo package parser missing {key}')
             if entry['architecture'] != 'iphoneos-arm64':
                 raise ValueError('Unsupported package architecture')
-            packages.append(entry['package'])
-        expected = {item['package'] for item in json.loads((ROOT / 'catalog.json').read_text())['packages']}
+            packages.append((entry['package'], entry['version'], entry['architecture']))
+        expected = catalog_versions(json.loads((ROOT / 'catalog.json').read_text())['packages']).keys()
         if set(packages) != expected or len(packages) != len(expected):
             raise ValueError('Sileo parser did not read all catalog packages')
         print(f'PASS: actual Sileo 2.5.1 C parser; Release guards; missing-Components regression; 12 hash matches; {len(packages)} packages.')

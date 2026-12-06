@@ -90,6 +90,9 @@ def write_guide(entry, profile, source_url):
     system = entry.get('system', 'iOS 15.8.8')
     system_title = system.split(' theo ')[0]
     qualification = 'Theo ' + system.split(' theo ', 1)[1] if ' theo ' in system else ''
+    variant_info = ''.join(
+        f'<p><a href="../{escape(v["guide_path"])}">{escape(v["system"])} · {escape(v["device"])} · {escape(v["version"].replace("~beta", " beta "))}</a></p>'
+        for v in entry.get('firmware_variants', []))
     features = ''.join(f'<li>{icon("check")}<span>{escape(feature)}</span></li>' for feature in entry['features'])
     device = escape(entry.get('device', 'iPhone 7 Plus'))
     environment = escape(entry.get('environment', 'Dopamine rootless · arm64'))
@@ -102,7 +105,7 @@ def write_guide(entry, profile, source_url):
 <section class="panel"><h2>Giới thiệu</h2><p>{escape(entry['summary'])}</p></section>
 <section class="panel"><h2>Chức năng chính</h2><ul class="feature-list">{features}</ul></section>
 <section class="panel compatibility"><h2>iOS hỗ trợ</h2><p class="system-title">{escape(system_title)}</p>
-{f'<p class="muted">{escape(qualification)}</p>' if qualification else ''}<p class="muted">{device} · {environment}</p></section>
+{f'<p class="muted">{escape(qualification)}</p>' if qualification else ''}<p class="muted">{device} · {environment}</p>{variant_info}</section>
 <section class="panel"><h2>Tình trạng kiểm thử</h2><p>{escape(entry["status"])}</p><p class="compatibility-note">Điều kiện khai báo không đồng nghĩa đã kiểm thử trên mọi thiết bị.</p></section>
 </div>
 <div class="install"><a class="primary" href="sileo://source/{escape(source_url)}">Thêm nguồn vào Sileo</a><p>Cài đặt và cập nhật trong Sileo.</p></div>
@@ -156,6 +159,8 @@ def write_web(catalog, public, source_url):
         version = entry['version'].replace('~beta', ' · beta ')
         system = entry.get('system', 'iOS 15.8.8')
         ios_badge = system.split(' theo ')[0].replace(' trở lên', '+')
+        if entry.get('firmware_variants'):
+            ios_badge += ' / ' + ' / '.join(v['system'] for v in entry['firmware_variants'])
         cards.append(f'''<article class="card">
 <img class="app-icon" src="icons/{escape(entry['icon'])}" alt="" width="52" height="52" loading="lazy" decoding="async">
 <div class="card-copy"><h3><a href="{escape(entry['guide_path'])}">{escape(entry['name'])}</a></h3>

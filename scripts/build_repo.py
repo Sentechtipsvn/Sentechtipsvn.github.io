@@ -43,6 +43,36 @@ def support_url(catalog):
     return 'mailto:' + email
 
 
+def catalog_versions(entries):
+    """Map each published Debian version to its own payload and depiction."""
+    versions = {}
+    for package in entries:
+        primary = {**package, 'file': 'debs/' + package['file'],
+                   'depiction_path': 'depictions/' + package['slug'] + '.json'}
+        for version in [primary, *package.get('firmware_variants', [])]:
+            key = (package['package'], version['version'], 'iphoneos-arm64')
+            if key in versions:
+                raise ValueError(f'Duplicate package version: {key}')
+            versions[key] = version
+    return versions
+
+
+def firmware_paragraph(package, variant, base):
+    path = SITE / variant['file']
+    raw = path.read_bytes()
+    fields = parse_control(run('dpkg-deb', '--field', path))
+    firmware = [dep.strip() for dep in fields['Depends'].split(',') if dep.strip().startswith('firmware ')]
+    if (fields['Package'], fields['Version'], fields['Architecture']) != (package['package'], variant['version'], 'iphoneos-arm64'):
+        raise ValueError(f'Unexpected firmware build: {path.name}')
+    if firmware != variant['firmware'] or hashlib.sha256(raw).hexdigest() != variant['sha256']:
+        raise ValueError(f'Unexpected firmware or package bytes: {path.name}')
+    fields.update(Filename='./' + variant['file'], Size=len(raw), MD5sum=hashlib.md5(raw).hexdigest(),
+                  SHA1=hashlib.sha1(raw).hexdigest(), SHA256=variant['sha256'], Homepage=base + variant['guide_path'],
+                  Icon=base + 'icons/' + package['icon'], Depiction=base + variant['guide_path'],
+                  SileoDepiction=base + variant['depiction_path'])
+    return '\n'.join(f'{k}: {v}' for k, v in fields.items())
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--base-url', help='Asset/download URL for this deployment; Sileo always uses canonical_url')
@@ -117,6 +147,9 @@ def main():
         (SITE / 'depictions' / (e['slug'] + '.json')).write_text(json.dumps(depiction, ensure_ascii=False, indent=2) + '\n')
         public.append({**e, 'size': path.stat().st_size,
                        'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'guide': guide})
+    for package in entries:
+        for variant in package.get('firmware_variants', []):
+            paragraphs.append(firmware_paragraph(package, variant, base))
     packages = ('\n\n'.join(paragraphs) + '\n\n').encode()
     (SITE / 'Packages').write_bytes(packages)
     (SITE / 'Packages.gz').write_bytes(gzip.compress(packages, mtime=0))

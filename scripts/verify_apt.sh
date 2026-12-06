@@ -11,7 +11,7 @@ options=(-o "Dir::Etc::sourcelist=$check_dir/sources.list" -o Dir::Etc::sourcepa
     -o "Dir::State::lists=$check_dir/lists" -o "Dir::Cache=$check_dir/cache"
     -o Dir::Etc::parts=- -o Dir::Etc::main=- -o APT::Architecture=iphoneos-arm64 -o Debug::NoLocking=1 -o APT::Get::List-Cleanup=0)
 apt-get "${options[@]}" update > "$check_dir/update.log" 2>&1 || { cat "$check_dir/update.log"; exit 1; }
-python3 -c 'import json, sys; print("\n".join(p["package"] for p in json.load(open(sys.argv[1]))["packages"]))' "$project_dir/catalog.json" > "$check_dir/ids"
+python3 -c 'import json, sys; print("\n".join(p["package"] + "=" + v["version"] for p in json.load(open(sys.argv[1]))["packages"] for v in [p, *p.get("firmware_variants", [])]))' "$project_dir/catalog.json" > "$check_dir/ids"
 while IFS= read -r id; do
     apt-cache "${options[@]}" show "$id" > "$check_dir/package"
     test -s "$check_dir/package"

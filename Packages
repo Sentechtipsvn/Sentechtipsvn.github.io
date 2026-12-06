@@ -79,3 +79,43 @@ Icon: https://sentechtipsvn.github.io/icons/sharewifi.png
 Depiction: https://sentechtipsvn.github.io/guides/sharewifi.html
 SileoDepiction: https://sentechtipsvn.github.io/depictions/sharewifi.json
 
+Package: vn.sentechtips.sharewifi
+Name: ShareWifi
+Version: 0.2.2~beta1
+Architecture: iphoneos-arm64
+Description: Experimental ShareWifi Wi-Fi and Bluetooth, iPhone 11 iOS 18.6.2 only; other radios gated.
+Maintainer: Sentechtipsvn
+Author: Sentechtipsvn
+Section: Utilities
+Depends: firmware (>= 18.6.2), firmware (<< 18.6.3), mobilesubstrate, uikittools
+Tag: role::enduser
+Filename: ./ios18/debs/ShareWifi-0.2.2-beta1-ios18.6.2-iphoneos-arm64.deb
+Size: 64880
+MD5sum: 628faad02179d59d15437844a0b17163
+SHA1: 46dc96974e5573a606989ee636e883fabef9453c
+SHA256: 3fb8c9e59bb06bac493919178033590b58f460e6cdc3a5d200c3d5877570dd16
+Homepage: https://sentechtipsvn.github.io/ios18/#sharewifi
+Icon: https://sentechtipsvn.github.io/icons/sharewifi.png
+Depiction: https://sentechtipsvn.github.io/ios18/#sharewifi
+SileoDepiction: https://sentechtipsvn.github.io/ios18/depictions/sharewifi.json
+
+Package: vn.sentechtips.quickcontrol
+Name: QuickControl
+Version: 0.3.0~beta1
+Architecture: iphoneos-arm64
+Description: Experimental QuickControl overlay, iPhone 11 iOS 18.6.2 only; no native CC bundle.
+Maintainer: Sentechtipsvn
+Author: Sentechtipsvn
+Section: Utilities
+Depends: firmware (>= 18.6.2), firmware (<< 18.6.3), mobilesubstrate, uikittools
+Tag: role::enduser
+Filename: ./ios18/debs/QuickControl-0.3.0-beta1-ios18.6.2-iphoneos-arm64.deb
+Size: 121184
+MD5sum: 7bc16e3f1174359a3c24df8224abeac7
+SHA1: 7074939bd5f9c85c1e72fb9e482915750a41bed6
+SHA256: 487d2e46960b806e60ca44a378d12e727d37c1e2122d9d48fb935fff0af396c9
+Homepage: https://sentechtipsvn.github.io/ios18/#quickcontrol
+Icon: https://sentechtipsvn.github.io/icons/quickcontrol.png
+Depiction: https://sentechtipsvn.github.io/ios18/#quickcontrol
+SileoDepiction: https://sentechtipsvn.github.io/ios18/depictions/quickcontrol.json
+

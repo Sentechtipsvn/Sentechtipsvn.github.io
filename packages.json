@@ -64,6 +64,21 @@
       ],
       "guide_path": "guides/quickcontrol.html",
       "card_summary": "Khay tiện ích · Điều khiển nhanh",
+      "firmware_variants": [
+        {
+          "version": "0.3.0~beta1",
+          "system": "iOS 18.6.2",
+          "device": "iPhone 11",
+          "firmware": [
+            "firmware (>= 18.6.2)",
+            "firmware (<< 18.6.3)"
+          ],
+          "file": "ios18/debs/QuickControl-0.3.0-beta1-ios18.6.2-iphoneos-arm64.deb",
+          "sha256": "487d2e46960b806e60ca44a378d12e727d37c1e2122d9d48fb935fff0af396c9",
+          "guide_path": "ios18/#quickcontrol",
+          "depiction_path": "ios18/depictions/quickcontrol.json"
+        }
+      ],
       "size": 150444,
       "sha256": "9becb198cf428b81f3c9a6beb6409a5c2b2aaff45b814c69f9423a8a4959a13f",
       "guide": "https://sentechtipsvn.github.io/guides/quickcontrol.html"
@@ -124,6 +139,21 @@
       ],
       "guide_path": "guides/sharewifi.html",
       "card_summary": "Kết nối · Chia sẻ mạng",
+      "firmware_variants": [
+        {
+          "version": "0.2.2~beta1",
+          "system": "iOS 18.6.2",
+          "device": "iPhone 11",
+          "firmware": [
+            "firmware (>= 18.6.2)",
+            "firmware (<< 18.6.3)"
+          ],
+          "file": "ios18/debs/ShareWifi-0.2.2-beta1-ios18.6.2-iphoneos-arm64.deb",
+          "sha256": "3fb8c9e59bb06bac493919178033590b58f460e6cdc3a5d200c3d5877570dd16",
+          "guide_path": "ios18/#sharewifi",
+          "depiction_path": "ios18/depictions/sharewifi.json"
+        }
+      ],
       "size": 86504,
       "sha256": "35b4015429f8516ab8a40b3682aa1291becdd0d4bf188fabc55132983048e883",
       "guide": "https://sentechtipsvn.github.io/guides/sharewifi.html"
